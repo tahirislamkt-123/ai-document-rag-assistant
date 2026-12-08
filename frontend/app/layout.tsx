@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { DashboardProvider } from "@/components/dashboard/dashboard-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Lattice — Document assistant",
+  title: "Northstar — Business intelligence",
   description:
-    "A private, local-first assistant for asking questions across your documents.",
+    "A local-first business intelligence dashboard with synthetic demo data and an integrated document assistant.",
 };
 
 export default function RootLayout({
@@ -14,7 +15,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <DashboardProvider>{children}</DashboardProvider>
+      </body>
     </html>
   );
 }

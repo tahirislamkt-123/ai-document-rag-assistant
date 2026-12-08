@@ -1,0 +1,583 @@
+lead_id,lead_date,source,campaign,region,service,contacted,qualified,converted,revenue_gbp,marketing_cost_gbp,contribution_gbp
+NS-01-001,2025-01-01,Paid Search,High Intent,London,Paid Media,1,1,0,0,167,-167
+NS-01-002,2025-01-02,Partner Referral,Partner Network,South East,Strategy,1,1,0,0,104,-104
+NS-01-003,2025-01-03,LinkedIn,Brand Awareness,North West,Analytics,1,0,0,0,140,-140
+NS-01-004,2025-01-04,Email,Lead Nurture,London,SEO,1,0,0,0,70,-70
+NS-01-005,2025-01-05,Organic Search,Search Growth,South East,Paid Media,1,1,1,7850,92,4775
+NS-01-006,2025-01-06,Paid Search,High Intent,North West,Strategy,1,1,0,0,187,-187
+NS-01-007,2025-01-07,Partner Referral,Partner Network,London,Analytics,1,0,0,0,124,-124
+NS-01-008,2025-01-08,LinkedIn,Brand Awareness,South East,SEO,0,0,0,0,160,-160
+NS-01-009,2025-01-09,Email,Lead Nurture,North West,Paid Media,1,1,1,5670,58,3458
+NS-01-010,2025-01-10,Organic Search,Search Growth,London,Strategy,1,1,1,7330,80,4465
+NS-01-011,2025-01-11,Paid Search,High Intent,South East,Analytics,1,0,0,0,175,-175
+NS-01-012,2025-01-12,Partner Referral,Partner Network,North West,SEO,1,1,0,0,112,-112
+NS-01-013,2025-01-13,LinkedIn,Brand Awareness,London,Paid Media,1,1,0,0,148,-148
+NS-01-014,2025-01-14,Email,Lead Nurture,South East,Strategy,1,0,0,0,78,-78
+NS-01-015,2025-01-15,Organic Search,Search Growth,North West,Analytics,1,0,0,0,100,-100
+NS-01-016,2025-01-16,Paid Search,High Intent,London,SEO,1,1,0,0,195,-195
+NS-01-017,2025-01-17,Partner Referral,Partner Network,South East,Paid Media,0,0,0,0,100,-100
+NS-01-018,2025-01-18,LinkedIn,Brand Awareness,North West,Strategy,1,0,0,0,136,-136
+NS-01-019,2025-01-19,Email,Lead Nurture,London,Analytics,1,1,1,6450,66,3933
+NS-01-020,2025-01-20,Organic Search,Search Growth,South East,SEO,1,1,1,8110,88,4941
+NS-01-021,2025-01-21,Paid Search,High Intent,North West,Paid Media,1,1,0,0,183,-183
+NS-01-022,2025-01-22,Partner Referral,Partner Network,London,Strategy,1,0,0,0,120,-120
+NS-01-023,2025-01-23,LinkedIn,Brand Awareness,South East,Analytics,1,1,0,0,156,-156
+NS-01-024,2025-01-24,Email,Lead Nurture,North West,SEO,1,1,1,5930,86,3591
+NS-01-025,2025-01-25,Organic Search,Search Growth,London,Paid Media,1,0,0,0,76,-76
+NS-01-026,2025-01-26,Paid Search,High Intent,South East,Strategy,0,0,0,0,171,-171
+NS-01-027,2025-01-27,Partner Referral,Partner Network,North West,Analytics,1,1,0,0,108,-108
+NS-01-028,2025-01-01,LinkedIn,Brand Awareness,London,SEO,1,1,0,0,144,-144
+NS-01-029,2025-01-02,Email,Lead Nurture,South East,Paid Media,1,0,0,0,74,-74
+NS-01-030,2025-01-03,Organic Search,Search Growth,North West,Strategy,1,1,1,7070,96,4288
+NS-01-031,2025-01-04,Paid Search,High Intent,London,Analytics,1,1,0,0,191,-191
+NS-01-032,2025-01-05,Partner Referral,Partner Network,South East,SEO,1,1,0,0,128,-128
+NS-02-001,2025-02-01,Partner Referral,Partner Network,London,Strategy,1,1,0,0,102,-102
+NS-02-002,2025-02-02,LinkedIn,Brand Awareness,South East,Analytics,1,1,1,6680,138,4004
+NS-02-003,2025-02-03,Email,Lead Nurture,North West,SEO,1,0,0,0,68,-68
+NS-02-004,2025-02-04,Organic Search,Search Growth,London,Paid Media,1,1,0,0,90,-90
+NS-02-005,2025-02-05,Paid Search,High Intent,South East,Strategy,1,1,0,0,185,-185
+NS-02-006,2025-02-06,Partner Referral,Partner Network,North West,Analytics,0,0,0,0,122,-122
+NS-02-007,2025-02-07,LinkedIn,Brand Awareness,London,SEO,1,0,0,0,158,-158
+NS-02-008,2025-02-08,Email,Lead Nurture,South East,Paid Media,1,1,1,5520,88,3335
+NS-02-009,2025-02-09,Organic Search,Search Growth,North West,Strategy,1,1,0,0,78,-78
+NS-02-010,2025-02-10,Paid Search,High Intent,London,Analytics,1,0,0,0,173,-173
+NS-02-011,2025-02-11,Partner Referral,Partner Network,South East,SEO,1,0,0,0,110,-110
+NS-02-012,2025-02-12,LinkedIn,Brand Awareness,North West,Paid Media,1,1,1,7460,146,4480
+NS-02-013,2025-02-13,Email,Lead Nurture,London,Strategy,1,1,1,6820,76,4153
+NS-02-014,2025-02-14,Organic Search,Search Growth,South East,Analytics,1,0,0,0,98,-98
+NS-02-015,2025-02-15,Paid Search,High Intent,North West,SEO,0,0,0,0,193,-193
+NS-02-016,2025-02-16,Partner Referral,Partner Network,London,Paid Media,1,1,0,0,130,-130
+NS-02-017,2025-02-17,LinkedIn,Brand Awareness,South East,Strategy,1,1,1,6940,134,4169
+NS-02-018,2025-02-18,Email,Lead Nurture,North West,Analytics,1,0,0,0,64,-64
+NS-02-019,2025-02-19,Organic Search,Search Growth,London,SEO,1,1,0,0,86,-86
+NS-02-020,2025-02-20,Paid Search,High Intent,South East,Paid Media,1,1,0,0,181,-181
+NS-02-021,2025-02-21,Partner Referral,Partner Network,North West,Strategy,1,0,0,0,118,-118
+NS-02-022,2025-02-22,LinkedIn,Brand Awareness,London,Analytics,1,0,0,0,154,-154
+NS-02-023,2025-02-23,Email,Lead Nurture,South East,SEO,1,1,1,5780,84,3500
+NS-02-024,2025-02-24,Organic Search,Search Growth,North West,Paid Media,0,0,0,0,106,-106
+NS-02-025,2025-02-25,Paid Search,High Intent,London,Strategy,1,0,0,0,169,-169
+NS-02-026,2025-02-26,Partner Referral,Partner Network,South East,Analytics,1,1,0,0,106,-106
+NS-02-027,2025-02-27,LinkedIn,Brand Awareness,North West,SEO,1,1,1,7720,142,4645
+NS-02-028,2025-02-01,Email,Lead Nurture,London,Paid Media,1,1,1,7080,72,4318
+NS-02-029,2025-02-02,Organic Search,Search Growth,South East,Strategy,1,0,0,0,94,-94
+NS-02-030,2025-02-03,Paid Search,High Intent,North West,Analytics,1,1,0,0,189,-189
+NS-02-031,2025-02-04,Partner Referral,Partner Network,London,SEO,1,1,0,0,126,-126
+NS-02-032,2025-02-05,LinkedIn,Brand Awareness,South East,Paid Media,1,0,0,0,162,-162
+NS-02-033,2025-02-06,Email,Lead Nurture,North West,Strategy,0,0,0,0,60,-60
+NS-02-034,2025-02-07,Organic Search,Search Growth,London,Analytics,1,1,0,0,82,-82
+NS-02-035,2025-02-08,Paid Search,High Intent,South East,SEO,1,1,0,0,177,-177
+NS-02-036,2025-02-09,Partner Referral,Partner Network,North West,Paid Media,1,0,0,0,114,-114
+NS-02-037,2025-02-10,LinkedIn,Brand Awareness,London,Strategy,1,1,1,6680,150,3992
+NS-02-038,2025-02-11,Email,Lead Nurture,South East,Analytics,1,1,1,6040,80,3665
+NS-02-039,2025-02-12,Organic Search,Search Growth,North West,SEO,1,1,0,0,102,-102
+NS-02-040,2025-02-13,Paid Search,High Intent,London,Paid Media,1,0,0,0,197,-197
+NS-03-001,2025-03-01,LinkedIn,Brand Awareness,London,Analytics,1,1,1,6530,136,3913
+NS-03-002,2025-03-02,Email,Lead Nurture,South East,SEO,1,1,0,0,66,-66
+NS-03-003,2025-03-03,Organic Search,Search Growth,North West,Paid Media,1,0,0,0,88,-88
+NS-03-004,2025-03-04,Paid Search,High Intent,London,Strategy,0,0,0,0,183,-183
+NS-03-005,2025-03-05,Partner Referral,Partner Network,South East,Analytics,1,1,1,11870,120,7240
+NS-03-006,2025-03-06,LinkedIn,Brand Awareness,North West,SEO,1,0,0,0,156,-156
+NS-03-007,2025-03-07,Email,Lead Nurture,London,Paid Media,1,0,0,0,86,-86
+NS-03-008,2025-03-08,Organic Search,Search Growth,South East,Strategy,1,1,0,0,108,-108
+NS-03-009,2025-03-09,Paid Search,High Intent,North West,Analytics,1,1,0,0,171,-171
+NS-03-010,2025-03-10,Partner Referral,Partner Network,London,SEO,1,0,0,0,108,-108
+NS-03-011,2025-03-11,LinkedIn,Brand Awareness,South East,Paid Media,1,1,1,7310,144,4389
+NS-03-012,2025-03-12,Email,Lead Nurture,North West,Strategy,1,1,0,0,74,-74
+NS-03-013,2025-03-13,Organic Search,Search Growth,London,Analytics,0,0,0,0,96,-96
+NS-03-014,2025-03-14,Paid Search,High Intent,South East,SEO,1,0,0,0,191,-191
+NS-03-015,2025-03-15,Partner Referral,Partner Network,North West,Paid Media,1,1,1,10830,128,6587
+NS-03-016,2025-03-16,LinkedIn,Brand Awareness,London,Strategy,1,1,1,6790,164,4046
+NS-03-017,2025-03-17,Email,Lead Nurture,South East,Analytics,1,0,0,0,62,-62
+NS-03-018,2025-03-18,Organic Search,Search Growth,North West,SEO,1,0,0,0,84,-84
+NS-03-019,2025-03-19,Paid Search,High Intent,London,Paid Media,1,1,0,0,179,-179
+NS-03-020,2025-03-20,Partner Referral,Partner Network,South East,Strategy,1,1,1,12130,116,7405
+NS-03-021,2025-03-21,LinkedIn,Brand Awareness,North West,Analytics,1,0,0,0,152,-152
+NS-03-022,2025-03-22,Email,Lead Nurture,London,SEO,0,0,0,0,82,-82
+NS-03-023,2025-03-23,Organic Search,Search Growth,South East,Paid Media,1,1,0,0,104,-104
+NS-03-024,2025-03-24,Paid Search,High Intent,North West,Strategy,1,1,0,0,199,-199
+NS-03-025,2025-03-25,Partner Referral,Partner Network,London,Analytics,1,0,0,0,104,-104
+NS-03-026,2025-03-26,LinkedIn,Brand Awareness,South East,SEO,1,1,1,7570,140,4554
+NS-03-027,2025-03-27,Email,Lead Nurture,North West,Paid Media,1,1,0,0,70,-70
+NS-03-028,2025-03-01,Organic Search,Search Growth,London,Strategy,1,0,0,0,92,-92
+NS-03-029,2025-03-02,Paid Search,High Intent,South East,Analytics,1,0,0,0,187,-187
+NS-03-030,2025-03-03,Partner Referral,Partner Network,North West,SEO,1,1,1,11090,124,6752
+NS-03-031,2025-03-04,LinkedIn,Brand Awareness,London,Paid Media,0,0,0,0,160,-160
+NS-03-032,2025-03-05,Email,Lead Nurture,South East,Strategy,1,0,0,0,90,-90
+NS-03-033,2025-03-06,Organic Search,Search Growth,North West,Analytics,1,1,0,0,80,-80
+NS-04-001,2025-04-01,Email,Lead Nurture,London,SEO,1,1,0,0,64,-64
+NS-04-002,2025-04-02,Organic Search,Search Growth,South East,Paid Media,0,0,0,0,86,-86
+NS-04-003,2025-04-03,Paid Search,High Intent,North West,Strategy,1,0,0,0,181,-181
+NS-04-004,2025-04-04,Partner Referral,Partner Network,London,Analytics,1,1,1,11720,118,7149
+NS-04-005,2025-04-05,LinkedIn,Brand Awareness,South East,SEO,1,1,0,0,154,-154
+NS-04-006,2025-04-06,Email,Lead Nurture,North West,Paid Media,1,0,0,0,84,-84
+NS-04-007,2025-04-07,Organic Search,Search Growth,London,Strategy,1,1,0,0,106,-106
+NS-04-008,2025-04-08,Paid Search,High Intent,South East,Analytics,1,1,1,8940,201,5342
+NS-04-009,2025-04-09,Partner Referral,Partner Network,North West,SEO,1,1,1,11200,106,6838
+NS-04-010,2025-04-10,LinkedIn,Brand Awareness,London,Paid Media,1,0,0,0,142,-142
+NS-04-011,2025-04-11,Email,Lead Nurture,South East,Strategy,0,0,0,0,72,-72
+NS-04-012,2025-04-12,Organic Search,Search Growth,North West,Analytics,1,1,0,0,94,-94
+NS-04-013,2025-04-13,Paid Search,High Intent,London,SEO,1,0,0,0,189,-189
+NS-04-014,2025-04-14,Partner Referral,Partner Network,South East,Paid Media,1,0,0,0,126,-126
+NS-04-015,2025-04-15,LinkedIn,Brand Awareness,North West,Strategy,1,1,0,0,162,-162
+NS-04-016,2025-04-16,Email,Lead Nurture,London,Analytics,1,1,0,0,92,-92
+NS-04-017,2025-04-17,Organic Search,Search Growth,South East,SEO,1,0,0,0,82,-82
+NS-04-018,2025-04-18,Paid Search,High Intent,North West,Paid Media,1,1,1,9720,177,5850
+NS-04-019,2025-04-19,Partner Referral,Partner Network,London,Strategy,1,1,1,11980,114,7314
+NS-04-020,2025-04-20,LinkedIn,Brand Awareness,South East,Analytics,0,0,0,0,150,-150
+NS-04-021,2025-04-21,Email,Lead Nurture,North West,SEO,1,0,0,0,80,-80
+NS-04-022,2025-04-22,Organic Search,Search Growth,London,Paid Media,1,1,0,0,102,-102
+NS-04-023,2025-04-23,Paid Search,High Intent,South East,Strategy,1,1,1,9200,197,5507
+NS-04-024,2025-04-24,Partner Referral,Partner Network,North West,Analytics,1,0,0,0,134,-134
+NS-04-025,2025-04-25,LinkedIn,Brand Awareness,London,SEO,1,0,0,0,138,-138
+NS-04-026,2025-04-26,Email,Lead Nurture,South East,Paid Media,1,1,0,0,68,-68
+NS-04-027,2025-04-27,Organic Search,Search Growth,North West,Strategy,1,1,0,0,90,-90
+NS-04-028,2025-04-01,Paid Search,High Intent,London,Analytics,1,0,0,0,185,-185
+NS-04-029,2025-04-02,Partner Referral,Partner Network,South East,SEO,0,0,0,0,122,-122
+NS-04-030,2025-04-03,LinkedIn,Brand Awareness,North West,Paid Media,1,1,0,0,158,-158
+NS-04-031,2025-04-04,Email,Lead Nurture,London,Strategy,1,1,0,0,88,-88
+NS-04-032,2025-04-05,Organic Search,Search Growth,South East,Analytics,1,0,0,0,110,-110
+NS-04-033,2025-04-06,Paid Search,High Intent,North West,SEO,1,1,1,9980,173,6015
+NS-04-034,2025-04-07,Partner Referral,Partner Network,London,Paid Media,1,1,1,12240,110,7479
+NS-04-035,2025-04-08,LinkedIn,Brand Awareness,South East,Strategy,1,0,0,0,146,-146
+NS-04-036,2025-04-09,Email,Lead Nurture,North West,Analytics,1,0,0,0,76,-76
+NS-04-037,2025-04-10,Organic Search,Search Growth,London,SEO,1,1,0,0,98,-98
+NS-04-038,2025-04-11,Paid Search,High Intent,South East,Paid Media,0,0,0,0,193,-193
+NS-04-039,2025-04-12,Partner Referral,Partner Network,North West,Strategy,1,0,0,0,130,-130
+NS-04-040,2025-04-13,LinkedIn,Brand Awareness,London,Analytics,1,1,0,0,166,-166
+NS-04-041,2025-04-14,Email,Lead Nurture,South East,SEO,1,1,0,0,64,-64
+NS-05-001,2025-05-01,Organic Search,Search Growth,London,Paid Media,1,1,1,7250,84,4411
+NS-05-002,2025-05-02,Paid Search,High Intent,South East,Strategy,1,0,0,0,179,-179
+NS-05-003,2025-05-03,Partner Referral,Partner Network,North West,Analytics,1,1,0,0,116,-116
+NS-05-004,2025-05-04,LinkedIn,Brand Awareness,London,SEO,1,1,0,0,152,-152
+NS-05-005,2025-05-05,Email,Lead Nurture,South East,Paid Media,1,1,0,0,82,-82
+NS-05-006,2025-05-06,Organic Search,Search Growth,North West,Strategy,1,0,0,0,104,-104
+NS-05-007,2025-05-07,Paid Search,High Intent,London,Analytics,1,1,1,10610,199,6380
+NS-05-008,2025-05-08,Partner Referral,Partner Network,South East,SEO,1,1,0,0,136,-136
+NS-05-009,2025-05-09,LinkedIn,Brand Awareness,North West,Paid Media,0,0,0,0,140,-140
+NS-05-010,2025-05-10,Email,Lead Nurture,London,Strategy,1,0,0,0,70,-70
+NS-05-011,2025-05-11,Organic Search,Search Growth,South East,Analytics,1,1,1,8030,92,4887
+NS-05-012,2025-05-12,Paid Search,High Intent,North West,SEO,1,1,1,10090,187,6069
+NS-05-013,2025-05-13,Partner Referral,Partner Network,London,Paid Media,1,0,0,0,124,-124
+NS-05-014,2025-05-14,LinkedIn,Brand Awareness,South East,Strategy,1,1,0,0,160,-160
+NS-05-015,2025-05-15,Email,Lead Nurture,North West,Analytics,1,1,0,0,90,-90
+NS-05-016,2025-05-16,Organic Search,Search Growth,London,SEO,1,1,1,7510,112,4545
+NS-05-017,2025-05-17,Paid Search,High Intent,South East,Paid Media,1,0,0,0,175,-175
+NS-05-018,2025-05-18,Partner Referral,Partner Network,North West,Strategy,0,0,0,0,112,-112
+NS-05-019,2025-05-19,LinkedIn,Brand Awareness,London,Analytics,1,1,0,0,148,-148
+NS-05-020,2025-05-20,Email,Lead Nurture,South East,SEO,1,0,0,0,78,-78
+NS-05-021,2025-05-21,Organic Search,Search Growth,North West,Paid Media,1,0,0,0,100,-100
+NS-05-022,2025-05-22,Paid Search,High Intent,London,Strategy,1,1,1,9050,195,5416
+NS-05-023,2025-05-23,Partner Referral,Partner Network,South East,Analytics,1,1,0,0,132,-132
+NS-05-024,2025-05-24,LinkedIn,Brand Awareness,North West,SEO,1,0,0,0,168,-168
+NS-05-025,2025-05-25,Email,Lead Nurture,London,Paid Media,1,1,0,0,66,-66
+NS-05-026,2025-05-26,Organic Search,Search Growth,South East,Strategy,1,1,1,8290,88,5052
+NS-05-027,2025-05-27,Paid Search,High Intent,North West,Analytics,0,0,0,0,183,-183
+NS-05-028,2025-05-01,Partner Referral,Partner Network,London,SEO,1,0,0,0,120,-120
+NS-05-029,2025-05-02,LinkedIn,Brand Awareness,South East,Paid Media,1,1,0,0,156,-156
+NS-05-030,2025-05-03,Email,Lead Nurture,North West,Strategy,1,1,0,0,86,-86
+NS-05-031,2025-05-04,Organic Search,Search Growth,London,Analytics,1,0,0,0,108,-108
+NS-05-032,2025-05-05,Paid Search,High Intent,South East,SEO,1,0,0,0,203,-203
+NS-05-033,2025-05-06,Partner Referral,Partner Network,North West,Paid Media,1,1,0,0,108,-108
+NS-05-034,2025-05-07,LinkedIn,Brand Awareness,London,Strategy,1,1,0,0,144,-144
+NS-05-035,2025-05-08,Email,Lead Nurture,South East,Analytics,1,0,0,0,74,-74
+NS-05-036,2025-05-09,Organic Search,Search Growth,North West,SEO,0,0,0,0,96,-96
+NS-05-037,2025-05-10,Paid Search,High Intent,London,Paid Media,1,1,1,9310,191,5582
+NS-05-038,2025-05-11,Partner Referral,Partner Network,South East,Strategy,1,1,0,0,128,-128
+NS-05-039,2025-05-12,LinkedIn,Brand Awareness,North West,Analytics,1,0,0,0,164,-164
+NS-05-040,2025-05-13,Email,Lead Nurture,London,SEO,1,1,0,0,94,-94
+NS-05-041,2025-05-14,Organic Search,Search Growth,South East,Paid Media,1,1,1,8550,84,5217
+NS-05-042,2025-05-15,Paid Search,High Intent,North West,Strategy,1,0,0,0,179,-179
+NS-05-043,2025-05-16,Partner Referral,Partner Network,London,Analytics,1,0,0,0,116,-116
+NS-05-044,2025-05-17,LinkedIn,Brand Awareness,South East,SEO,1,1,0,0,152,-152
+NS-05-045,2025-05-18,Email,Lead Nurture,North West,Paid Media,0,0,0,0,82,-82
+NS-05-046,2025-05-19,Organic Search,Search Growth,London,Strategy,1,0,0,0,104,-104
+NS-05-047,2025-05-20,Paid Search,High Intent,South East,Analytics,1,1,1,10090,199,6057
+NS-05-048,2025-05-21,Partner Referral,Partner Network,North West,SEO,1,1,0,0,136,-136
+NS-05-049,2025-05-22,LinkedIn,Brand Awareness,London,Paid Media,1,1,0,0,140,-140
+NS-06-001,2025-06-01,Paid Search,High Intent,London,Strategy,1,1,0,0,177,-177
+NS-06-002,2025-06-02,Partner Referral,Partner Network,South East,Analytics,1,0,0,0,114,-114
+NS-06-003,2025-06-03,LinkedIn,Brand Awareness,North West,SEO,1,1,0,0,150,-150
+NS-06-004,2025-06-04,Email,Lead Nurture,London,Paid Media,1,1,1,6740,80,4099
+NS-06-005,2025-06-05,Organic Search,Search Growth,South East,Strategy,1,0,0,0,102,-102
+NS-06-006,2025-06-06,Paid Search,High Intent,North West,Analytics,1,0,0,0,197,-197
+NS-06-007,2025-06-07,Partner Referral,Partner Network,London,SEO,0,0,0,0,134,-134
+NS-06-008,2025-06-08,LinkedIn,Brand Awareness,South East,Paid Media,1,1,0,0,170,-170
+NS-06-009,2025-06-09,Email,Lead Nurture,North West,Strategy,1,0,0,0,68,-68
+NS-06-010,2025-06-10,Organic Search,Search Growth,London,Analytics,1,1,1,7880,90,4796
+NS-06-011,2025-06-11,Paid Search,High Intent,South East,SEO,1,1,0,0,185,-185
+NS-06-012,2025-06-12,Partner Referral,Partner Network,North West,Paid Media,1,1,0,0,122,-122
+NS-06-013,2025-06-13,LinkedIn,Brand Awareness,London,Strategy,1,0,0,0,158,-158
+NS-06-014,2025-06-14,Email,Lead Nurture,South East,Analytics,1,1,1,7520,88,4575
+NS-06-015,2025-06-15,Organic Search,Search Growth,North West,SEO,1,1,1,7360,110,4454
+NS-06-016,2025-06-16,Paid Search,High Intent,London,Paid Media,0,0,0,0,205,-205
+NS-06-017,2025-06-17,Partner Referral,Partner Network,South East,Strategy,1,0,0,0,110,-110
+NS-06-018,2025-06-18,LinkedIn,Brand Awareness,North West,Analytics,1,1,0,0,146,-146
+NS-06-019,2025-06-19,Email,Lead Nurture,London,SEO,1,1,1,7000,76,4264
+NS-06-020,2025-06-20,Organic Search,Search Growth,South East,Paid Media,1,0,0,0,98,-98
+NS-06-021,2025-06-21,Paid Search,High Intent,North West,Strategy,1,1,0,0,193,-193
+NS-06-022,2025-06-22,Partner Referral,Partner Network,London,Analytics,1,1,0,0,130,-130
+NS-06-023,2025-06-23,LinkedIn,Brand Awareness,South East,SEO,1,1,0,0,166,-166
+NS-06-024,2025-06-24,Email,Lead Nurture,North West,Paid Media,1,0,0,0,96,-96
+NS-06-025,2025-06-25,Organic Search,Search Growth,London,Strategy,0,0,0,0,86,-86
+NS-06-026,2025-06-26,Paid Search,High Intent,South East,Analytics,1,1,0,0,181,-181
+NS-06-027,2025-06-27,Partner Referral,Partner Network,North West,SEO,1,0,0,0,118,-118
+NS-06-028,2025-06-01,LinkedIn,Brand Awareness,London,Paid Media,1,0,0,0,154,-154
+NS-06-029,2025-06-02,Email,Lead Nurture,South East,Strategy,1,1,1,5960,84,3612
+NS-06-030,2025-06-03,Organic Search,Search Growth,North West,Analytics,1,1,1,7620,106,4619
+NS-06-031,2025-06-04,Paid Search,High Intent,London,SEO,1,0,0,0,201,-201
+NS-06-032,2025-06-05,Partner Referral,Partner Network,South East,Paid Media,1,1,0,0,138,-138
+NS-06-033,2025-06-06,LinkedIn,Brand Awareness,North West,Strategy,1,1,0,0,142,-142
+NS-06-034,2025-06-07,Email,Lead Nurture,London,Analytics,0,0,0,0,72,-72
+NS-06-035,2025-06-08,Organic Search,Search Growth,South East,SEO,1,0,0,0,94,-94
+NS-06-036,2025-06-09,Paid Search,High Intent,North West,Paid Media,1,1,0,0,189,-189
+NS-06-037,2025-06-10,Partner Referral,Partner Network,London,Strategy,1,1,0,0,126,-126
+NS-06-038,2025-06-11,LinkedIn,Brand Awareness,South East,Analytics,1,0,0,0,162,-162
+NS-06-039,2025-06-12,Email,Lead Nurture,North West,SEO,1,0,0,0,92,-92
+NS-06-040,2025-06-13,Organic Search,Search Growth,London,Paid Media,1,1,1,8400,114,5094
+NS-06-041,2025-06-14,Paid Search,High Intent,South East,Strategy,1,1,0,0,177,-177
+NS-06-042,2025-06-15,Partner Referral,Partner Network,North West,Analytics,1,0,0,0,114,-114
+NS-07-001,2025-07-01,Partner Referral,Partner Network,London,Analytics,1,0,0,0,112,-112
+NS-07-002,2025-07-02,LinkedIn,Brand Awareness,South East,SEO,1,0,0,0,148,-148
+NS-07-003,2025-07-03,Email,Lead Nurture,North West,Paid Media,1,1,1,6590,78,4008
+NS-07-004,2025-07-04,Organic Search,Search Growth,London,Strategy,1,1,0,0,100,-100
+NS-07-005,2025-07-05,Paid Search,High Intent,South East,Analytics,0,0,0,0,195,-195
+NS-07-006,2025-07-06,Partner Referral,Partner Network,North West,SEO,1,1,0,0,132,-132
+NS-07-007,2025-07-07,LinkedIn,Brand Awareness,London,Paid Media,1,1,1,8530,168,5121
+NS-07-008,2025-07-08,Email,Lead Nurture,South East,Strategy,1,1,1,6070,98,3666
+NS-07-009,2025-07-09,Organic Search,Search Growth,North West,Analytics,1,0,0,0,88,-88
+NS-07-010,2025-07-10,Paid Search,High Intent,London,SEO,1,1,0,0,183,-183
+NS-07-011,2025-07-11,Partner Referral,Partner Network,South East,Paid Media,1,1,0,0,120,-120
+NS-07-012,2025-07-12,LinkedIn,Brand Awareness,North West,Strategy,1,0,0,0,156,-156
+NS-07-013,2025-07-13,Email,Lead Nurture,London,Analytics,1,0,0,0,86,-86
+NS-07-014,2025-07-14,Organic Search,Search Growth,South East,SEO,0,0,0,0,108,-108
+NS-07-015,2025-07-15,Paid Search,High Intent,North West,Paid Media,1,1,0,0,203,-203
+NS-07-016,2025-07-16,Partner Referral,Partner Network,London,Strategy,1,0,0,0,140,-140
+NS-07-017,2025-07-17,LinkedIn,Brand Awareness,South East,Analytics,1,1,1,7490,144,4500
+NS-07-018,2025-07-18,Email,Lead Nurture,North West,SEO,1,1,1,6850,74,4173
+NS-07-019,2025-07-19,Organic Search,Search Growth,London,Paid Media,1,1,0,0,96,-96
+NS-07-020,2025-07-20,Paid Search,High Intent,South East,Strategy,1,0,0,0,191,-191
+NS-07-021,2025-07-21,Partner Referral,Partner Network,North West,Analytics,1,1,0,0,128,-128
+NS-07-022,2025-07-22,LinkedIn,Brand Awareness,London,SEO,1,1,1,6970,164,4158
+NS-07-023,2025-07-23,Email,Lead Nurture,South East,Paid Media,0,0,0,0,94,-94
+NS-07-024,2025-07-24,Organic Search,Search Growth,North West,Strategy,1,0,0,0,116,-116
+NS-07-025,2025-07-25,Paid Search,High Intent,London,Analytics,1,1,0,0,179,-179
+NS-07-026,2025-07-26,Partner Referral,Partner Network,South East,SEO,1,1,0,0,116,-116
+NS-07-027,2025-07-27,LinkedIn,Brand Awareness,North West,Paid Media,1,0,0,0,152,-152
+NS-07-028,2025-07-01,Email,Lead Nurture,London,Strategy,1,1,1,7630,82,4649
+NS-07-029,2025-07-02,Organic Search,Search Growth,South East,Analytics,1,1,0,0,104,-104
+NS-07-030,2025-07-03,Paid Search,High Intent,North West,SEO,1,1,0,0,199,-199
+NS-07-031,2025-07-04,Partner Referral,Partner Network,London,Paid Media,1,0,0,0,136,-136
+NS-07-032,2025-07-05,LinkedIn,Brand Awareness,South East,Strategy,0,0,0,0,172,-172
+NS-07-033,2025-07-06,Email,Lead Nurture,North West,Analytics,1,1,1,7110,70,4339
+NS-07-034,2025-07-07,Organic Search,Search Growth,London,SEO,1,0,0,0,92,-92
+NS-07-035,2025-07-08,Paid Search,High Intent,South East,Paid Media,1,0,0,0,187,-187
+NS-07-036,2025-07-09,Partner Referral,Partner Network,North West,Strategy,1,1,0,0,124,-124
+NS-07-037,2025-07-10,LinkedIn,Brand Awareness,London,Analytics,1,1,1,7230,160,4323
+NS-07-038,2025-07-11,Email,Lead Nurture,South East,SEO,1,0,0,0,90,-90
+NS-07-039,2025-07-12,Organic Search,Search Growth,North West,Paid Media,1,1,0,0,112,-112
+NS-07-040,2025-07-13,Paid Search,High Intent,London,Strategy,1,1,0,0,207,-207
+NS-07-041,2025-07-14,Partner Referral,Partner Network,South East,Analytics,0,0,0,0,112,-112
+NS-07-042,2025-07-15,LinkedIn,Brand Awareness,North West,SEO,1,0,0,0,148,-148
+NS-07-043,2025-07-16,Email,Lead Nurture,London,Paid Media,1,1,1,6070,78,3686
+NS-07-044,2025-07-17,Organic Search,Search Growth,South East,Strategy,1,1,0,0,100,-100
+NS-07-045,2025-07-18,Paid Search,High Intent,North West,Analytics,1,0,0,0,195,-195
+NS-07-046,2025-07-19,Partner Referral,Partner Network,London,SEO,1,0,0,0,132,-132
+NS-07-047,2025-07-20,LinkedIn,Brand Awareness,South East,Paid Media,1,1,1,8010,168,4799
+NS-07-048,2025-07-21,Email,Lead Nurture,North West,Strategy,1,1,1,7370,98,4472
+NS-07-049,2025-07-22,Organic Search,Search Growth,London,Analytics,1,0,0,0,88,-88
+NS-07-050,2025-07-23,Paid Search,High Intent,South East,SEO,0,0,0,0,183,-183
+NS-08-001,2025-08-01,LinkedIn,Brand Awareness,London,SEO,1,0,0,0,146,-146
+NS-08-002,2025-08-02,Email,Lead Nurture,South East,Paid Media,1,1,0,0,76,-76
+NS-08-003,2025-08-03,Organic Search,Search Growth,North West,Strategy,0,0,0,0,98,-98
+NS-08-004,2025-08-04,Paid Search,High Intent,London,Analytics,1,1,0,0,193,-193
+NS-08-005,2025-08-05,Partner Referral,Partner Network,South East,SEO,1,0,0,0,130,-130
+NS-08-006,2025-08-06,LinkedIn,Brand Awareness,North West,Paid Media,1,1,1,8380,166,5030
+NS-08-007,2025-08-07,Email,Lead Nurture,London,Strategy,1,1,0,0,96,-96
+NS-08-008,2025-08-08,Organic Search,Search Growth,South East,Analytics,1,0,0,0,118,-118
+NS-08-009,2025-08-09,Paid Search,High Intent,North West,SEO,1,0,0,0,181,-181
+NS-08-010,2025-08-10,Partner Referral,Partner Network,London,Paid Media,1,1,1,11900,118,7260
+NS-08-011,2025-08-11,LinkedIn,Brand Awareness,South East,Strategy,1,1,1,7860,154,4720
+NS-08-012,2025-08-12,Email,Lead Nurture,North West,Analytics,0,0,0,0,84,-84
+NS-08-013,2025-08-13,Organic Search,Search Growth,London,SEO,1,1,0,0,106,-106
+NS-08-014,2025-08-14,Paid Search,High Intent,South East,Paid Media,1,1,0,0,201,-201
+NS-08-015,2025-08-15,Partner Referral,Partner Network,North West,Strategy,1,1,1,11380,138,6918
+NS-08-016,2025-08-16,LinkedIn,Brand Awareness,London,Analytics,1,0,0,0,174,-174
+NS-08-017,2025-08-17,Email,Lead Nurture,South East,SEO,1,1,0,0,72,-72
+NS-08-018,2025-08-18,Organic Search,Search Growth,North West,Paid Media,1,1,0,0,94,-94
+NS-08-019,2025-08-19,Paid Search,High Intent,London,Strategy,1,0,0,0,189,-189
+NS-08-020,2025-08-20,Partner Referral,Partner Network,South East,Analytics,1,0,0,0,126,-126
+NS-08-021,2025-08-21,LinkedIn,Brand Awareness,North West,SEO,0,0,0,0,162,-162
+NS-08-022,2025-08-22,Email,Lead Nurture,London,Paid Media,1,1,0,0,92,-92
+NS-08-023,2025-08-23,Organic Search,Search Growth,South East,Strategy,1,0,0,0,114,-114
+NS-08-024,2025-08-24,Paid Search,High Intent,North West,Analytics,1,1,0,0,209,-209
+NS-08-025,2025-08-25,Partner Referral,Partner Network,London,SEO,1,1,1,12160,114,7426
+NS-08-026,2025-08-26,LinkedIn,Brand Awareness,South East,Paid Media,1,1,1,8120,150,4885
+NS-08-027,2025-08-27,Email,Lead Nurture,North West,Strategy,1,0,0,0,80,-80
+NS-08-028,2025-08-01,Organic Search,Search Growth,London,Analytics,1,1,0,0,102,-102
+NS-08-029,2025-08-02,Paid Search,High Intent,South East,SEO,1,1,0,0,197,-197
+NS-08-030,2025-08-03,Partner Referral,Partner Network,North West,Paid Media,0,0,0,0,134,-134
+NS-08-031,2025-08-04,LinkedIn,Brand Awareness,London,Strategy,1,0,0,0,170,-170
+NS-08-032,2025-08-05,Email,Lead Nurture,South East,Analytics,1,1,0,0,100,-100
+NS-08-033,2025-08-06,Organic Search,Search Growth,North West,SEO,1,1,0,0,90,-90
+NS-08-034,2025-08-07,Paid Search,High Intent,London,Paid Media,1,0,0,0,185,-185
+NS-08-035,2025-08-08,Partner Referral,Partner Network,South East,Strategy,1,1,1,12940,122,7901
+NS-08-036,2025-08-09,LinkedIn,Brand Awareness,North West,Analytics,1,1,1,7080,158,4232
+NS-08-037,2025-08-10,Email,Lead Nurture,London,SEO,1,1,0,0,88,-88
+NS-08-038,2025-08-11,Organic Search,Search Growth,South East,Paid Media,1,0,0,0,110,-110
+NS-08-039,2025-08-12,Paid Search,High Intent,North West,Strategy,0,0,0,0,205,-205
+NS-08-040,2025-08-13,Partner Referral,Partner Network,London,Analytics,1,1,1,12420,142,7559
+NS-08-041,2025-08-14,LinkedIn,Brand Awareness,South East,SEO,1,0,0,0,146,-146
+NS-08-042,2025-08-15,Email,Lead Nurture,North West,Paid Media,1,0,0,0,76,-76
+NS-08-043,2025-08-16,Organic Search,Search Growth,London,Strategy,1,1,0,0,98,-98
+NS-08-044,2025-08-17,Paid Search,High Intent,South East,Analytics,1,1,0,0,193,-193
+NS-08-045,2025-08-18,Partner Referral,Partner Network,North West,SEO,1,0,0,0,130,-130
+NS-08-046,2025-08-19,LinkedIn,Brand Awareness,London,Paid Media,1,1,1,7860,166,4708
+NS-08-047,2025-08-20,Email,Lead Nurture,South East,Strategy,1,1,0,0,96,-96
+NS-08-048,2025-08-21,Organic Search,Search Growth,North West,Analytics,0,0,0,0,118,-118
+NS-08-049,2025-08-22,Paid Search,High Intent,London,SEO,1,0,0,0,181,-181
+NS-08-050,2025-08-23,Partner Referral,Partner Network,South East,Paid Media,1,1,1,11380,118,6938
+NS-08-051,2025-08-24,LinkedIn,Brand Awareness,North West,Strategy,1,1,1,7340,154,4397
+NS-08-052,2025-08-25,Email,Lead Nurture,London,Analytics,1,0,0,0,84,-84
+NS-08-053,2025-08-26,Organic Search,Search Growth,South East,SEO,1,0,0,0,106,-106
+NS-08-054,2025-08-27,Paid Search,High Intent,North West,Paid Media,1,1,0,0,201,-201
+NS-08-055,2025-08-01,Partner Referral,Partner Network,London,Strategy,1,1,1,12680,138,7724
+NS-08-056,2025-08-02,LinkedIn,Brand Awareness,South East,Analytics,1,0,0,0,174,-174
+NS-08-057,2025-08-03,Email,Lead Nurture,North West,SEO,0,0,0,0,72,-72
+NS-08-058,2025-08-04,Organic Search,Search Growth,London,Paid Media,1,1,0,0,94,-94
+NS-09-001,2025-09-01,Email,Lead Nurture,London,Paid Media,0,0,0,0,74,-74
+NS-09-002,2025-09-02,Organic Search,Search Growth,South East,Strategy,1,1,0,0,96,-96
+NS-09-003,2025-09-03,Paid Search,High Intent,North West,Analytics,1,1,1,10010,191,6016
+NS-09-004,2025-09-04,Partner Referral,Partner Network,London,SEO,1,0,0,0,128,-128
+NS-09-005,2025-09-05,LinkedIn,Brand Awareness,South East,Paid Media,1,0,0,0,164,-164
+NS-09-006,2025-09-06,Email,Lead Nurture,North West,Strategy,1,1,0,0,94,-94
+NS-09-007,2025-09-07,Organic Search,Search Growth,London,Analytics,1,1,0,0,116,-116
+NS-09-008,2025-09-08,Paid Search,High Intent,South East,SEO,1,0,0,0,211,-211
+NS-09-009,2025-09-09,Partner Referral,Partner Network,North West,Paid Media,1,1,1,11750,116,7169
+NS-09-010,2025-09-10,LinkedIn,Brand Awareness,London,Strategy,0,0,0,0,152,-152
+NS-09-011,2025-09-11,Email,Lead Nurture,South East,Analytics,1,1,0,0,82,-82
+NS-09-012,2025-09-12,Organic Search,Search Growth,North West,SEO,1,0,0,0,104,-104
+NS-09-013,2025-09-13,Paid Search,High Intent,London,Paid Media,1,1,1,10790,199,6491
+NS-09-014,2025-09-14,Partner Referral,Partner Network,South East,Strategy,1,1,1,13050,136,7955
+NS-09-015,2025-09-15,LinkedIn,Brand Awareness,North West,Analytics,1,0,0,0,172,-172
+NS-09-016,2025-09-16,Email,Lead Nurture,London,SEO,1,0,0,0,102,-102
+NS-09-017,2025-09-17,Organic Search,Search Growth,South East,Paid Media,1,1,0,0,92,-92
+NS-09-018,2025-09-18,Paid Search,High Intent,North West,Strategy,1,1,1,10270,187,6181
+NS-09-019,2025-09-19,Partner Referral,Partner Network,London,Analytics,0,0,0,0,124,-124
+NS-09-020,2025-09-20,LinkedIn,Brand Awareness,South East,SEO,1,1,0,0,160,-160
+NS-09-021,2025-09-21,Email,Lead Nurture,North West,Paid Media,1,1,0,0,90,-90
+NS-09-022,2025-09-22,Organic Search,Search Growth,London,Strategy,1,1,0,0,112,-112
+NS-09-023,2025-09-23,Paid Search,High Intent,South East,Analytics,1,0,0,0,207,-207
+NS-09-024,2025-09-24,Partner Referral,Partner Network,North West,SEO,1,1,1,12010,144,7303
+NS-09-025,2025-09-25,LinkedIn,Brand Awareness,London,Paid Media,1,1,0,0,148,-148
+NS-09-026,2025-09-26,Email,Lead Nurture,South East,Strategy,1,0,0,0,78,-78
+NS-09-027,2025-09-27,Organic Search,Search Growth,North West,Analytics,1,0,0,0,100,-100
+NS-09-028,2025-09-01,Paid Search,High Intent,London,SEO,0,0,0,0,195,-195
+NS-09-029,2025-09-02,Partner Referral,Partner Network,South East,Paid Media,1,1,1,11490,132,6992
+NS-09-030,2025-09-03,LinkedIn,Brand Awareness,North West,Strategy,1,0,0,0,168,-168
+NS-09-031,2025-09-04,Email,Lead Nurture,London,Analytics,1,1,0,0,98,-98
+NS-09-032,2025-09-05,Organic Search,Search Growth,South East,SEO,1,1,0,0,120,-120
+NS-09-033,2025-09-06,Paid Search,High Intent,North West,Paid Media,1,1,1,10530,183,6346
+NS-09-034,2025-09-07,Partner Referral,Partner Network,London,Strategy,1,0,0,0,120,-120
+NS-09-035,2025-09-08,LinkedIn,Brand Awareness,South East,Analytics,1,1,0,0,156,-156
+NS-09-036,2025-09-09,Email,Lead Nurture,North West,SEO,1,1,0,0,86,-86
+NS-09-037,2025-09-10,Organic Search,Search Growth,London,Paid Media,0,0,0,0,108,-108
+NS-09-038,2025-09-11,Paid Search,High Intent,South East,Strategy,1,0,0,0,203,-203
+NS-09-039,2025-09-12,Partner Referral,Partner Network,North West,Analytics,1,1,1,12270,140,7468
+NS-09-040,2025-09-13,LinkedIn,Brand Awareness,London,SEO,1,1,0,0,176,-176
+NS-09-041,2025-09-14,Email,Lead Nurture,South East,Paid Media,1,0,0,0,74,-74
+NS-09-042,2025-09-15,Organic Search,Search Growth,North West,Strategy,1,1,0,0,96,-96
+NS-09-043,2025-09-16,Paid Search,High Intent,London,Analytics,1,1,1,9490,191,5693
+NS-09-044,2025-09-17,Partner Referral,Partner Network,South East,SEO,1,1,1,11750,128,7157
+NS-09-045,2025-09-18,LinkedIn,Brand Awareness,North West,Paid Media,1,0,0,0,164,-164
+NS-09-046,2025-09-19,Email,Lead Nurture,London,Strategy,0,0,0,0,94,-94
+NS-09-047,2025-09-20,Organic Search,Search Growth,South East,Analytics,1,1,0,0,116,-116
+NS-09-048,2025-09-21,Paid Search,High Intent,North West,SEO,1,0,0,0,211,-211
+NS-09-049,2025-09-22,Partner Referral,Partner Network,London,Paid Media,1,0,0,0,116,-116
+NS-09-050,2025-09-23,LinkedIn,Brand Awareness,South East,Strategy,1,1,0,0,152,-152
+NS-09-051,2025-09-24,Email,Lead Nurture,North West,Analytics,1,1,0,0,82,-82
+NS-10-001,2025-10-01,Organic Search,Search Growth,London,Strategy,1,0,0,0,94,-94
+NS-10-002,2025-10-02,Paid Search,High Intent,South East,Analytics,1,1,1,9860,189,5925
+NS-10-003,2025-10-03,Partner Referral,Partner Network,North West,SEO,1,1,0,0,126,-126
+NS-10-004,2025-10-04,LinkedIn,Brand Awareness,London,Paid Media,1,0,0,0,162,-162
+NS-10-005,2025-10-05,Email,Lead Nurture,South East,Strategy,1,1,0,0,92,-92
+NS-10-006,2025-10-06,Organic Search,Search Growth,North West,Analytics,1,1,1,9100,114,5528
+NS-10-007,2025-10-07,Paid Search,High Intent,London,SEO,1,1,1,11160,209,6711
+NS-10-008,2025-10-08,Partner Referral,Partner Network,South East,Paid Media,0,0,0,0,146,-146
+NS-10-009,2025-10-09,LinkedIn,Brand Awareness,North West,Strategy,1,1,0,0,150,-150
+NS-10-010,2025-10-10,Email,Lead Nurture,London,Analytics,1,1,0,0,80,-80
+NS-10-011,2025-10-11,Organic Search,Search Growth,South East,SEO,1,0,0,0,102,-102
+NS-10-012,2025-10-12,Paid Search,High Intent,North West,Paid Media,1,0,0,0,197,-197
+NS-10-013,2025-10-13,Partner Referral,Partner Network,London,Strategy,1,1,0,0,134,-134
+NS-10-014,2025-10-14,LinkedIn,Brand Awareness,South East,Analytics,1,1,0,0,170,-170
+NS-10-015,2025-10-15,Email,Lead Nurture,North West,SEO,1,0,0,0,100,-100
+NS-10-016,2025-10-16,Organic Search,Search Growth,London,Paid Media,1,1,1,8060,122,4876
+NS-10-017,2025-10-17,Paid Search,High Intent,South East,Strategy,0,0,0,0,185,-185
+NS-10-018,2025-10-18,Partner Referral,Partner Network,North West,Analytics,1,1,0,0,122,-122
+NS-10-019,2025-10-19,LinkedIn,Brand Awareness,London,SEO,1,0,0,0,158,-158
+NS-10-020,2025-10-20,Email,Lead Nurture,South East,Paid Media,1,1,0,0,88,-88
+NS-10-021,2025-10-21,Organic Search,Search Growth,North West,Strategy,1,1,1,9360,110,5694
+NS-10-022,2025-10-22,Paid Search,High Intent,London,Analytics,1,0,0,0,205,-205
+NS-10-023,2025-10-23,Partner Referral,Partner Network,South East,SEO,1,0,0,0,142,-142
+NS-10-024,2025-10-24,LinkedIn,Brand Awareness,North West,Paid Media,1,1,0,0,178,-178
+NS-10-025,2025-10-25,Email,Lead Nurture,London,Strategy,1,1,0,0,76,-76
+NS-10-026,2025-10-26,Organic Search,Search Growth,South East,Analytics,0,0,0,0,98,-98
+NS-10-027,2025-10-27,Paid Search,High Intent,North West,SEO,1,1,1,10900,193,6565
+NS-10-028,2025-10-01,Partner Referral,Partner Network,London,Paid Media,1,1,0,0,130,-130
+NS-10-029,2025-10-02,LinkedIn,Brand Awareness,South East,Strategy,1,1,0,0,166,-166
+NS-10-030,2025-10-03,Email,Lead Nurture,North West,Analytics,1,0,0,0,96,-96
+NS-10-031,2025-10-04,Organic Search,Search Growth,London,SEO,1,1,1,8320,118,5041
+NS-10-032,2025-10-05,Paid Search,High Intent,South East,Paid Media,1,1,1,10380,213,6223
+NS-10-033,2025-10-06,Partner Referral,Partner Network,North West,Strategy,1,0,0,0,118,-118
+NS-10-034,2025-10-07,LinkedIn,Brand Awareness,London,Analytics,1,0,0,0,154,-154
+NS-10-035,2025-10-08,Email,Lead Nurture,South East,SEO,0,0,0,0,84,-84
+NS-10-036,2025-10-09,Organic Search,Search Growth,North West,Paid Media,1,1,1,7800,106,4730
+NS-10-037,2025-10-10,Paid Search,High Intent,London,Strategy,1,0,0,0,201,-201
+NS-10-038,2025-10-11,Partner Referral,Partner Network,South East,Analytics,1,1,0,0,138,-138
+NS-10-039,2025-10-12,LinkedIn,Brand Awareness,North West,SEO,1,1,0,0,174,-174
+NS-10-040,2025-10-13,Email,Lead Nurture,London,Paid Media,1,1,0,0,104,-104
+NS-10-041,2025-10-14,Organic Search,Search Growth,South East,Strategy,1,0,0,0,94,-94
+NS-10-042,2025-10-15,Paid Search,High Intent,North West,Analytics,1,1,1,11160,189,6731
+NS-10-043,2025-10-16,Partner Referral,Partner Network,London,SEO,1,1,0,0,126,-126
+NS-10-044,2025-10-17,LinkedIn,Brand Awareness,South East,Paid Media,0,0,0,0,162,-162
+NS-10-045,2025-10-18,Email,Lead Nurture,North West,Strategy,1,0,0,0,92,-92
+NS-10-046,2025-10-19,Organic Search,Search Growth,London,Analytics,1,1,1,8580,114,5206
+NS-10-047,2025-10-20,Paid Search,High Intent,South East,SEO,1,1,1,10640,209,6388
+NS-10-048,2025-10-21,Partner Referral,Partner Network,North West,Paid Media,1,0,0,0,146,-146
+NS-10-049,2025-10-22,LinkedIn,Brand Awareness,London,Strategy,1,1,0,0,150,-150
+NS-10-050,2025-10-23,Email,Lead Nurture,South East,Analytics,1,1,0,0,80,-80
+NS-10-051,2025-10-24,Organic Search,Search Growth,North West,SEO,1,1,1,8060,102,4896
+NS-10-052,2025-10-25,Paid Search,High Intent,London,Paid Media,1,0,0,0,197,-197
+NS-10-053,2025-10-26,Partner Referral,Partner Network,South East,Strategy,0,0,0,0,134,-134
+NS-10-054,2025-10-27,LinkedIn,Brand Awareness,North West,Analytics,1,1,0,0,170,-170
+NS-10-055,2025-10-01,Email,Lead Nurture,London,SEO,1,0,0,0,100,-100
+NS-10-056,2025-10-02,Organic Search,Search Growth,South East,Paid Media,1,0,0,0,122,-122
+NS-10-057,2025-10-03,Paid Search,High Intent,North West,Strategy,1,1,1,9600,185,5767
+NS-10-058,2025-10-04,Partner Referral,Partner Network,London,Analytics,1,1,0,0,122,-122
+NS-10-059,2025-10-05,LinkedIn,Brand Awareness,South East,SEO,1,0,0,0,158,-158
+NS-11-001,2025-11-01,Paid Search,High Intent,London,Analytics,1,1,0,0,187,-187
+NS-11-002,2025-11-02,Partner Referral,Partner Network,South East,SEO,1,1,0,0,124,-124
+NS-11-003,2025-11-03,LinkedIn,Brand Awareness,North West,Paid Media,1,1,0,0,160,-160
+NS-11-004,2025-11-04,Email,Lead Nurture,London,Strategy,1,0,0,0,90,-90
+NS-11-005,2025-11-05,Organic Search,Search Growth,South East,Analytics,1,1,1,8950,112,5437
+NS-11-006,2025-11-06,Paid Search,High Intent,North West,SEO,0,0,0,0,207,-207
+NS-11-007,2025-11-07,Partner Referral,Partner Network,London,Paid Media,1,0,0,0,144,-144
+NS-11-008,2025-11-08,LinkedIn,Brand Awareness,South East,Strategy,1,0,0,0,180,-180
+NS-11-009,2025-11-09,Email,Lead Nurture,North West,Analytics,1,1,1,6770,78,4120
+NS-11-010,2025-11-10,Organic Search,Search Growth,London,SEO,1,1,1,8430,100,5127
+NS-11-011,2025-11-11,Paid Search,High Intent,South East,Paid Media,1,0,0,0,195,-195
+NS-11-012,2025-11-12,Partner Referral,Partner Network,North West,Strategy,1,1,0,0,132,-132
+NS-11-013,2025-11-13,LinkedIn,Brand Awareness,London,Analytics,1,1,0,0,168,-168
+NS-11-014,2025-11-14,Email,Lead Nurture,South East,SEO,1,1,1,8070,98,4906
+NS-11-015,2025-11-15,Organic Search,Search Growth,North West,Paid Media,0,0,0,0,120,-120
+NS-11-016,2025-11-16,Paid Search,High Intent,London,Strategy,1,1,0,0,215,-215
+NS-11-017,2025-11-17,Partner Referral,Partner Network,South East,Analytics,1,1,0,0,120,-120
+NS-11-018,2025-11-18,LinkedIn,Brand Awareness,North West,SEO,1,0,0,0,156,-156
+NS-11-019,2025-11-19,Email,Lead Nurture,London,Paid Media,1,0,0,0,86,-86
+NS-11-020,2025-11-20,Organic Search,Search Growth,South East,Strategy,1,1,1,9210,108,5603
+NS-11-021,2025-11-21,Paid Search,High Intent,North West,Analytics,1,1,0,0,203,-203
+NS-11-022,2025-11-22,Partner Referral,Partner Network,London,SEO,1,0,0,0,140,-140
+NS-11-023,2025-11-23,LinkedIn,Brand Awareness,South East,Paid Media,1,1,0,0,176,-176
+NS-11-024,2025-11-24,Email,Lead Nurture,North West,Strategy,0,0,0,0,106,-106
+NS-11-025,2025-11-25,Organic Search,Search Growth,London,Analytics,1,1,1,8690,96,5292
+NS-11-026,2025-11-26,Paid Search,High Intent,South East,SEO,1,0,0,0,191,-191
+NS-11-027,2025-11-27,Partner Referral,Partner Network,North West,Paid Media,1,1,0,0,128,-128
+NS-11-028,2025-11-01,LinkedIn,Brand Awareness,London,Strategy,1,1,0,0,164,-164
+NS-11-029,2025-11-02,Email,Lead Nurture,South East,Analytics,1,0,0,0,94,-94
+NS-11-030,2025-11-03,Organic Search,Search Growth,North West,SEO,1,0,0,0,116,-116
+NS-11-031,2025-11-04,Paid Search,High Intent,London,Paid Media,1,1,0,0,211,-211
+NS-11-032,2025-11-05,Partner Referral,Partner Network,South East,Strategy,1,1,0,0,148,-148
+NS-11-033,2025-11-06,LinkedIn,Brand Awareness,North West,Analytics,0,0,0,0,152,-152
+NS-11-034,2025-11-07,Email,Lead Nurture,London,SEO,1,1,1,7810,82,4761
+NS-11-035,2025-11-08,Organic Search,Search Growth,South East,Paid Media,1,1,1,9470,104,5768
+NS-11-036,2025-11-09,Paid Search,High Intent,North West,Strategy,1,1,0,0,199,-199
+NS-11-037,2025-11-10,Partner Referral,Partner Network,London,Analytics,1,0,0,0,136,-136
+NS-11-038,2025-11-11,LinkedIn,Brand Awareness,South East,SEO,1,1,0,0,172,-172
+NS-11-039,2025-11-12,Email,Lead Nurture,North West,Paid Media,1,1,1,7290,102,4418
+NS-11-040,2025-11-13,Organic Search,Search Growth,London,Strategy,1,0,0,0,124,-124
+NS-11-041,2025-11-14,Paid Search,High Intent,South East,Analytics,1,0,0,0,187,-187
+NS-11-042,2025-11-15,Partner Referral,Partner Network,North West,SEO,0,0,0,0,124,-124
+NS-11-043,2025-11-16,LinkedIn,Brand Awareness,London,Paid Media,1,1,0,0,160,-160
+NS-11-044,2025-11-17,Email,Lead Nurture,South East,Strategy,1,0,0,0,90,-90
+NS-11-045,2025-11-18,Organic Search,Search Growth,North West,Analytics,1,1,1,8430,112,5115
+NS-11-046,2025-11-19,Paid Search,High Intent,London,SEO,1,1,0,0,207,-207
+NS-11-047,2025-11-20,Partner Referral,Partner Network,South East,Paid Media,1,1,0,0,144,-144
+NS-11-048,2025-11-21,LinkedIn,Brand Awareness,North West,Strategy,1,0,0,0,180,-180
+NS-11-049,2025-11-22,Email,Lead Nurture,London,Analytics,1,1,1,8070,78,4926
+NS-11-050,2025-11-23,Organic Search,Search Growth,South East,SEO,1,1,1,7910,100,4805
+NS-11-051,2025-11-24,Paid Search,High Intent,North West,Paid Media,0,0,0,0,195,-195
+NS-11-052,2025-11-25,Partner Referral,Partner Network,London,Strategy,1,0,0,0,132,-132
+NS-11-053,2025-11-26,LinkedIn,Brand Awareness,South East,Analytics,1,1,0,0,168,-168
+NS-11-054,2025-11-27,Email,Lead Nurture,North West,SEO,1,1,1,7550,98,4583
+NS-11-055,2025-11-01,Organic Search,Search Growth,London,Paid Media,1,0,0,0,120,-120
+NS-11-056,2025-11-02,Paid Search,High Intent,South East,Strategy,1,1,0,0,215,-215
+NS-11-057,2025-11-03,Partner Referral,Partner Network,North West,Analytics,1,1,0,0,120,-120
+NS-11-058,2025-11-04,LinkedIn,Brand Awareness,London,SEO,1,1,0,0,156,-156
+NS-11-059,2025-11-05,Email,Lead Nurture,South East,Paid Media,1,0,0,0,86,-86
+NS-11-060,2025-11-06,Organic Search,Search Growth,North West,Strategy,0,0,0,0,108,-108
+NS-11-061,2025-11-07,Paid Search,High Intent,London,Analytics,1,1,0,0,203,-203
+NS-11-062,2025-11-08,Partner Referral,Partner Network,South East,SEO,1,0,0,0,140,-140
+NS-11-063,2025-11-09,LinkedIn,Brand Awareness,North West,Paid Media,1,0,0,0,176,-176
+NS-11-064,2025-11-10,Email,Lead Nurture,London,Strategy,1,1,1,6510,106,3931
+NS-11-065,2025-11-11,Organic Search,Search Growth,South East,Analytics,1,1,1,8170,96,4970
+NS-11-066,2025-11-12,Paid Search,High Intent,North West,SEO,1,0,0,0,191,-191
+NS-11-067,2025-11-13,Partner Referral,Partner Network,London,Paid Media,1,1,0,0,128,-128
+NS-12-001,2025-12-01,Partner Referral,Partner Network,London,SEO,1,1,0,0,122,-122
+NS-12-002,2025-12-02,LinkedIn,Brand Awareness,South East,Paid Media,1,1,1,7780,158,4666
+NS-12-003,2025-12-03,Email,Lead Nurture,North West,Strategy,1,0,0,0,88,-88
+NS-12-004,2025-12-04,Organic Search,Search Growth,London,Analytics,0,0,0,0,110,-110
+NS-12-005,2025-12-05,Paid Search,High Intent,South East,SEO,1,1,0,0,205,-205
+NS-12-006,2025-12-06,Partner Referral,Partner Network,North West,Paid Media,1,1,0,0,142,-142
+NS-12-007,2025-12-07,LinkedIn,Brand Awareness,London,Strategy,1,0,0,0,178,-178
+NS-12-008,2025-12-08,Email,Lead Nurture,South East,Analytics,1,1,1,6620,108,3997
+NS-12-009,2025-12-09,Organic Search,Search Growth,North West,SEO,1,1,0,0,98,-98
+NS-12-010,2025-12-10,Paid Search,High Intent,London,Paid Media,1,1,0,0,193,-193
+NS-12-011,2025-12-11,Partner Referral,Partner Network,South East,Strategy,1,0,0,0,130,-130
+NS-12-012,2025-12-12,LinkedIn,Brand Awareness,North West,Analytics,1,1,1,8560,166,5142
+NS-12-013,2025-12-13,Email,Lead Nurture,London,SEO,0,0,0,0,96,-96
+NS-12-014,2025-12-14,Organic Search,Search Growth,South East,Paid Media,1,0,0,0,118,-118
+NS-12-015,2025-12-15,Paid Search,High Intent,North West,Strategy,1,0,0,0,213,-213
+NS-12-016,2025-12-16,Partner Referral,Partner Network,London,Analytics,1,1,0,0,150,-150
+NS-12-017,2025-12-17,LinkedIn,Brand Awareness,South East,SEO,1,1,1,8040,154,4831
+NS-12-018,2025-12-18,Email,Lead Nurture,North West,Paid Media,1,0,0,0,84,-84
+NS-12-019,2025-12-19,Organic Search,Search Growth,London,Strategy,1,1,0,0,106,-106
+NS-12-020,2025-12-20,Paid Search,High Intent,South East,Analytics,1,1,0,0,201,-201
+NS-12-021,2025-12-21,Partner Referral,Partner Network,North West,SEO,1,1,0,0,138,-138
+NS-12-022,2025-12-22,LinkedIn,Brand Awareness,London,Paid Media,0,0,0,0,174,-174
+NS-12-023,2025-12-23,Email,Lead Nurture,South East,Strategy,1,1,1,6880,104,4162
+NS-12-024,2025-12-24,Organic Search,Search Growth,North West,Analytics,1,1,0,0,126,-126
+NS-12-025,2025-12-25,Paid Search,High Intent,London,SEO,1,0,0,0,189,-189
+NS-12-026,2025-12-26,Partner Referral,Partner Network,South East,Paid Media,1,0,0,0,126,-126
+NS-12-027,2025-12-27,LinkedIn,Brand Awareness,North West,Strategy,1,1,1,8820,162,5307
+NS-12-028,2025-12-01,Email,Lead Nurture,London,Analytics,1,1,1,8180,92,4980
+NS-12-029,2025-12-02,Organic Search,Search Growth,South East,SEO,1,0,0,0,114,-114
+NS-12-030,2025-12-03,Paid Search,High Intent,North West,Paid Media,1,1,0,0,209,-209
+NS-12-031,2025-12-04,Partner Referral,Partner Network,London,Strategy,0,0,0,0,146,-146
+NS-12-032,2025-12-05,LinkedIn,Brand Awareness,South East,Analytics,1,1,1,8300,182,4964
+NS-12-033,2025-12-06,Email,Lead Nurture,North West,SEO,1,0,0,0,80,-80
+NS-12-034,2025-12-07,Organic Search,Search Growth,London,Paid Media,1,1,0,0,102,-102
+NS-12-035,2025-12-08,Paid Search,High Intent,South East,Strategy,1,1,0,0,197,-197
+NS-12-036,2025-12-09,Partner Referral,Partner Network,North West,Analytics,1,0,0,0,134,-134
+NS-12-037,2025-12-10,LinkedIn,Brand Awareness,London,SEO,1,0,0,0,170,-170
+NS-12-038,2025-12-11,Email,Lead Nurture,South East,Paid Media,1,1,1,7140,100,4327
+NS-12-039,2025-12-12,Organic Search,Search Growth,North West,Strategy,1,1,0,0,122,-122
+NS-12-040,2025-12-13,Paid Search,High Intent,London,Analytics,0,0,0,0,217,-217
+NS-12-041,2025-12-14,Partner Referral,Partner Network,South East,SEO,1,1,0,0,122,-122
+NS-12-042,2025-12-15,LinkedIn,Brand Awareness,North West,Paid Media,1,1,1,9080,158,5472
+NS-12-043,2025-12-16,Email,Lead Nurture,London,Strategy,1,1,1,6620,88,4017
+NS-12-044,2025-12-17,Organic Search,Search Growth,South East,Analytics,1,0,0,0,110,-110
+NS-12-045,2025-12-18,Paid Search,High Intent,North West,SEO,1,1,0,0,205,-205
+NS-12-046,2025-12-19,Partner Referral,Partner Network,London,Paid Media,1,1,0,0,142,-142
+NS-12-047,2025-12-20,LinkedIn,Brand Awareness,South East,Strategy,1,0,0,0,178,-178
+NS-12-048,2025-12-21,Email,Lead Nurture,North West,Analytics,1,0,0,0,108,-108
+NS-12-049,2025-12-22,Organic Search,Search Growth,London,SEO,0,0,0,0,98,-98
+NS-12-050,2025-12-23,Paid Search,High Intent,South East,Paid Media,1,1,0,0,193,-193
+NS-12-051,2025-12-24,Partner Referral,Partner Network,North West,Strategy,1,0,0,0,130,-130
+NS-12-052,2025-12-25,LinkedIn,Brand Awareness,London,Analytics,1,1,1,8040,166,4819
+NS-12-053,2025-12-26,Email,Lead Nurture,South East,SEO,1,1,1,7400,96,4492
+NS-12-054,2025-12-27,Organic Search,Search Growth,North West,Paid Media,1,1,0,0,118,-118
+NS-12-055,2025-12-01,Paid Search,High Intent,London,Strategy,1,0,0,0,213,-213
+NS-12-056,2025-12-02,Partner Referral,Partner Network,South East,Analytics,1,1,0,0,150,-150
+NS-12-057,2025-12-03,LinkedIn,Brand Awareness,North West,SEO,1,1,1,7520,154,4509
+NS-12-058,2025-12-04,Email,Lead Nurture,London,Paid Media,0,0,0,0,84,-84
+NS-12-059,2025-12-05,Organic Search,Search Growth,South East,Strategy,1,0,0,0,106,-106
+NS-12-060,2025-12-06,Paid Search,High Intent,North West,Analytics,1,1,0,0,201,-201

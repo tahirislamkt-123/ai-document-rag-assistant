@@ -1,10 +1,86 @@
 # AI Document RAG Assistant
 
-A local-first document question-answering project using FastAPI, FAISS,
-Sentence Transformers, Qwen, and a responsive Next.js interface. Users upload
-PDFs, select the documents to search, and receive answers with backend-derived
-source references. This is a portfolio prototype, not a production or
-multi-user service.
+A local portfolio project with a Next.js business intelligence dashboard and a
+FastAPI document assistant. Import CSV or Excel files to explore business
+metrics, or upload PDFs and ask questions with page-level citations. The
+document assistant uses Sentence Transformers, FAISS, and Qwen.
+
+![Executive dashboard showing an imported fictional marketing dataset](./frontend/screenshots/business-dashboard-northstar.png)
+
+The screenshot shows the Marketing Agency overview after importing the
+[Northstar sample CSV](./examples/northstar-marketing-leads.csv), which contains
+582 fictional leads from January through December 2025.
+
+## Quick start
+
+Install Python 3.9 or later and Node.js 20.9 or later. Clone the repository
+if you need a local copy.
+
+```bash
+git clone https://github.com/tahirislamkt-123/ai-document-rag-assistant.git
+cd ai-document-rag-assistant
+```
+
+From the repository root, set up and start the API in one terminal.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m uvicorn backend.api.app:app --host 127.0.0.1 --port 8000 --workers 1
+```
+
+From the repository root, start the web app in a second terminal.
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Open the [dashboard](http://127.0.0.1:3000) in your browser.
+
+### Load the sample dashboard
+
+1. Open **Data**, select the **Marketing Agency** dataset profile, and choose
+   `examples/northstar-marketing-leads.csv` in the file picker.
+2. Click **Preview dataset**. Check that the date field maps to `lead_date`,
+   revenue to `revenue_gbp`, and marketing cost to `marketing_cost_gbp`.
+3. Keep the default validation policies and click **Confirm import**. The
+   app activates the imported dataset and selects **All Time**.
+4. Open **Executive overview** to see the 582 imported records, revenue and
+   spend trends, and performance by source. You can return to **Data** to
+   activate another import.
+
+### Ask questions about PDFs
+
+1. Open the [Document Assistant](http://127.0.0.1:3000/assistant) and upload a
+   text-based PDF.
+2. To enable generated answers, set `RAG_CALIBRATION_FILE` when starting the
+   API. The first model load may download weights.
+   [Calibration instructions](#calibration-and-answerability)
+3. Select the PDF and ask a question about its contents. When the assistant
+   returns a cited answer, open a citation to inspect the referenced PDF page.
+
+### Publish changes to GitHub
+
+From the repository root, review the pending files and the repository
+configured as `origin`. If you publish to a fork, change `origin` to your
+fork's URL first with `git remote set-url origin YOUR_GITHUB_REPOSITORY_URL`.
+
+```bash
+git status --short
+git remote -v
+git add -A
+git diff --cached --stat
+git diff --cached --name-only
+git commit -m "Add business dashboard and reproducible demo"
+git push -u origin HEAD
+```
+
+Review the staged list before committing. Keep private uploads, local data,
+and credentials out of the commit. GitHub renders the screenshot from its
+relative path in this README.
 
 ## Verified capabilities
 
@@ -552,3 +628,236 @@ no persistent conversation memory, and single-process concurrency. The
 application is suitable for a local portfolio demo, **not production or
 public deployment**.
 # ai-document-rag-assistant
+
+## Business intelligence dashboard prototype
+
+The business intelligence workspace opens with deterministic synthetic demo
+data. The Executive Overview can also show aggregates from an active CSV or
+Excel import. The Document Assistant is available at `/assistant`.
+
+### Dashboard routes
+
+| Route | Purpose |
+|---|---|
+| `/overview` | Executive KPIs, revenue/spend trends, conversion funnel, channels/campaigns, segments, and demo activity |
+| `/analytics` | Monthly trend charts and selectable 6-month, 12-month, 3-year, or 20-year views |
+| `/leads` | Industry-specific conversion funnel and searchable source breakdown |
+| `/revenue` | Synthetic revenue, marketing investment, operating cost, ROI, and procedure revenue views |
+| `/insights` | Clearly labeled `Demo Insights — Not AI-Generated`, evidence placeholders, and forecast/scenario previews |
+| `/data` | PDF document assistant plus CSV/XLSX preview, column mapping, import, activation, replacement, deletion, and dataset selection |
+| `/reports` | Report layout preferences; downloading remains disabled until real reports are generated |
+| `/settings` | Industry profile, browser-local theme, and future integration preferences |
+| `/assistant` | Existing PDF upload, document selection, RAG questions, and citations |
+
+The root `/` redirects to `/overview`. Navigation, industry selection, and
+date range controls are shared across dashboard routes. The Marketing Agency
+and Hair Transplant Clinic profiles use the same components with different
+labels, metrics, conversion stages, and synthetic records. Profile, period,
+and theme preferences are stored in browser local storage. Light and dark
+themes are available.
+
+Without an active imported dataset, the 20-year view creates **240
+deterministic monthly points for 2006–2025** in the frontend. It does not
+represent an imported historical dataset. Monthly clinic values reconcile
+through enquiries → consultations booked → consultations completed →
+surgeries booked → surgeries performed. Marketing source and campaign
+allocations sum back to period lead, conversion, revenue, and spend totals.
+Customer lifetime value and attribution are explicitly illustrative
+assumptions, not measured business results. Period comparisons compare each
+selected window against the immediately preceding window. When a dataset is
+active, `/overview` uses deterministic aggregates returned by FastAPI instead
+of these demo values; the other dashboard routes remain synthetic.
+
+Charts are accessible SVG components implemented with the existing React and
+CSS stack; no chart dependency was added. Source tables support search and
+column sorting. The mobile navigation can be opened by button and dismissed
+with Escape. Reports can export calculated aggregate CSVs for an imported dataset. Other
+report configuration and download features remain planned.
+
+![Marketing Agency executive dashboard — synthetic demo data](./frontend/screenshots/business-dashboard-marketing.png)
+
+![Hair Transplant Clinic dashboard — fictional operational metrics](./frontend/screenshots/business-dashboard-clinic.png)
+
+![Mobile responsive dashboard](./frontend/screenshots/business-dashboard-mobile.png)
+
+All images above show synthetic preview data. The clinic profile contains
+fictional operational counts only and provides no clinical, diagnostic, or
+treatment recommendations.
+
+### Local startup
+
+Start the existing local FastAPI service from the repository root in one
+terminal:
+
+```bash
+source .venv/bin/activate
+uvicorn backend.api.app:app --host 127.0.0.1 --port 8000 --workers 1
+```
+
+In another terminal:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Open `http://127.0.0.1:3000`. To use the PDF assistant, keep the backend
+available on loopback and configure its existing model and calibration
+settings as documented above.
+
+### Business dataset workflow
+
+The local-only `/data` workflow accepts `.csv` and `.xlsx` files. It stages an
+upload for preview, shows detected columns/types and up to 12 sample rows,
+then imports only after the user selects an industry profile, mapped fields,
+and explicit invalid-row and duplicate-row policies. Dates are required.
+Imports retain row-level aggregate-ready values in SQLite; files are not turned
+into RAG chunks. Exact same-file re-imports for the same profile are rejected.
+For a mixed-industry file, choose **Split file into both profiles** and map
+Industry; the two profile datasets are written in one transaction. The exact
+file replacement option allows a failed import to be retried without leaving
+stale records or dashboards.
+Invalid rows default to rejection; duplicate rows require an explicit
+keep/skip/reject choice. Skipped invalid/duplicate rows are counted and
+reported, with up to 100 invalid-row reasons returned.
+
+The database is `.data/analytics.sqlite3` (separate from PDF manifests and
+FAISS indexes), with WAL journaling and restrictive local file permissions.
+The upload preview stage is temporary and is cleaned when the API starts.
+Back up the SQLite database consistently, including its WAL state; do not copy
+or commit `.data/`. The current default limits are 50 MiB, 250,000 data rows,
+100 columns, and 10,000 characters per cell. They can be adjusted with
+`RAG_DATASET_MAX_UPLOAD_BYTES` and `RAG_DATASET_MAX_ROWS`. CSV must be UTF-8
+(optional BOM); XLSX is read-only and requires `openpyxl`.
+
+The implemented backend API is:
+
+| Method and route | Behavior |
+|---|---|
+| `POST /datasets/preview` | Multipart `file`; returns preview ID, column/type suggestions, sample, and file digest |
+| `POST /datasets` | JSON import confirmation (`preview_id`, `filename`, `profile`, `mappings`, `duplicate_policy`, `invalid_policy`); `profile` accepts `marketing`, `clinic`, or `both`, with optional `replace_existing` |
+| `PUT /datasets/{id}` | Atomically replaces a dataset using the same import-confirmation body |
+| `GET /datasets?profile=marketing` | Lists datasets; profile is optional (`marketing` or `clinic`) |
+| `POST /datasets/{id}/activate` | Selects the active dataset for its profile |
+| `DELETE /datasets/{id}` | Deletes its metadata and rows |
+| `GET /datasets/{id}/analytics` | Deterministic totals and `month`, `year`, or mapped-category grouping; accepts date bounds and JSON-encoded category filters |
+| `POST /datasets/{id}/calculate` | Evaluates a bounded arithmetic expression over approved aggregate names |
+| `GET /datasets/{id}/export.csv` | Downloads grouped aggregate rows with spreadsheet-formula protection |
+| `POST /datasets/{id}/explain` | Sends aggregate evidence, not source records, to the existing Qwen generator |
+
+Currently available mappings include date, revenue, spend, contribution,
+delivery cost, status, source, campaign, region, service, industry, conversion
+flags, consultation/surgery counts, cancellations, and lead/customer
+identifiers. The dashboard provides an **All Time** date range for historical
+imports. Currency symbols are taken from a consistent recognized monetary
+column suffix (`_gbp`, `_usd`, or `_eur`); otherwise monetary values are shown
+without an assumed currency symbol. This dataset's mapped fields identify
+GBP. Analytics provides record counts, revenue/spend
+totals, converted counts/rates, cost per lead, ROAS, revenue less spend, and
+grouped trends where mapped fields support them. Unsupported values remain
+unavailable; revenue less spend is not net profit. Conversion and ROI labels
+are based on simplified status semantics and should not be treated as audited
+business metrics. Calculated expressions support only safe arithmetic on
+approved aggregate names; they do not execute Python, SQL, or function calls.
+
+### Dataset verification and current limits
+
+The backend tests include a generated 20,000-row fixture and compare imported
+record, revenue, spend, conversion totals, and yearly groups against
+independently accumulated fixture values. The supplied synthetic
+`rag_business_leads_2006_2025_20000.csv` was also imported locally using
+`lead_date` (not numeric `month`) as the required event date. It contains
+20,000 rows across 24 columns, with 10,000 rows per industry and dates from
+2006-01-02 through 2025-12-28. The failed zero-row Marketing Agency dataset
+was replaced transactionally by the two active profile datasets. Import
+result: **20,000 successful rows, 0 invalid, 0 duplicates**; the 10,000 rows
+from the other industry are reported as excluded in each profile dataset.
+Both profile totals, all 20 annual groups, and the dashboard's All Time values
+were reconciled against independently accumulated source CSV values.
+
+| Profile | Rows | Revenue | Marketing cost | Source contribution | Converted | Conversion rate | Cost/lead | Revenue/spend |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Marketing Agency | 10,000 | £12,968,486.37 | £558,696.01 | £5,789,858.08 | 1,248 | 12.48% | £55.87 | 23.21× |
+| Hair Transplant Clinic | 10,000 | £6,663,928.26 | £555,524.97 | £2,955,796.73 | 1,265 | 12.65% | £55.55 | 12.00× |
+
+These are synthetic values from the provided CSV. Surgery counts and
+revenue-per-surgery are unavailable because the source schema has no surgery
+booked/completed fields. The file remains in local staging/data storage only
+and is not part of the repository. The uploaded PDF was not available for
+testing in this importer-debugging run.
+
+Dataset IDs scope analytics operations but are not authorization. There is no
+authentication, tenant isolation, ownership check, or user-level access
+control. Run only on loopback with synthetic/non-sensitive data; do not expose
+this prototype publicly or import real patient-identifying data. Imports run
+synchronously in a worker thread (not a durable background job), so progress
+reporting, cancellation, and multi-worker import coordination are not
+implemented. The frontend connects active datasets to the Executive Overview;
+the remaining analytics pages use synthetic demo data. AI explanations are
+optional, use only deterministic aggregate output, and do not establish
+causation.
+
+### Frontend verification
+
+```bash
+cd frontend
+npm test
+npm run lint
+npm run typecheck
+npm run build
+```
+
+The frontend tests cover 20-year dataset length, period and source-total
+reconciliation, clinic funnel ordering, industry switching, date-range changes,
+search/sort, browser-local appearance/profile preferences, insights labeling,
+keyboard dismissal of the mobile navigation, dataset upload/preview/import,
+row-level import errors, imported GBP chart rendering, All Time filtering,
+industry switching, and real aggregate rendering. Existing Document Assistant component and proxy
+tests remain part of the same suite. Run Python regression tests with
+`source .venv/bin/activate && python -m unittest discover -s tests -v`.
+
+Observed verification on the current macOS development environment:
+
+| Check | Result |
+|---|---|
+| Backend regression suite | 49 passed; 2 opt-in real-model cases skipped in the default run |
+| Frontend Vitest suite | 18 passed across 4 files |
+| ESLint and TypeScript | Passed with no lint warnings |
+| Next.js production build | Passed; routes include dataset API proxies and `/assistant` |
+| 20,000-row generated fixture | Preview 0.037 s, SQLite import 0.318 s, yearly analytics 0.076 s; totals independently reconciled |
+| Supplied 20,000-row CSV | 20,000 imported; 0 invalid; 0 duplicates; 10,000 rows per active profile; independent source/API totals reconciled |
+| Live dashboard | Loopback FastAPI health returned ready; Next.js overview loaded imported data, and All Time rendered 10,000 Marketing Agency rows and GBP KPIs/charts |
+| Opt-in real Qwen RAG evaluation | Passed: answerable result 1/1 with expected text and citation support; unanswerable abstention 1/1 |
+| Real Qwen FastAPI smoke test | Passed generated-PDF upload, grounded answer/citation, warm answer, and calibrated abstention |
+| Live dataset proxy smoke test | Preview → import → activate → analytics → CSV export → delete passed using a generated 2-row fixture |
+| Live Qwen aggregate explanation | HTTP 200 and citation-backed response from aggregate-only evidence on the generated fixture |
+
+The generated-dataset timing above was measured on the local macOS arm64
+development environment with a temporary SQLite database. The real-model
+FastAPI smoke test measured 4.388 s for the first answer, 1.178 s for a warm
+answer, and 0.035 s for calibrated abstention (Qwen inference on CPU). These
+are small local smoke-test measurements, not service-level performance
+guarantees.
+
+The generated-fixture live smoke tests were cleaned up after execution. They
+are not imports or measurements from the user's 20,000-row file. Real-model
+tests are opt-in and use only already-cached weights:
+
+```bash
+RUN_QWEN_INTEGRATION=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+.venv/bin/python -m unittest tests.test_qwen_integration tests.test_api_real_model -v
+```
+
+### Current boundaries and next phase
+
+Dashboard insights remain demo-only unless explicitly returned by the
+aggregate explanation endpoint; forecasts and scenario bars are placeholders.
+Metric definitions, business-specific funnels, retention/LTV, arbitrary
+historical comparisons, and most analytics-page data connections remain
+incomplete. The existing RAG and dataset services are local-only prototypes
+with no authentication or document ownership; do not expose them publicly.
+Next, validate the supplied synthetic files and their intended field mappings,
+then add formal schema/migration management, job progress, more complete
+deterministic business metrics, and dataset-backed views beyond `/overview`.

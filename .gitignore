@@ -9,6 +9,7 @@ models/
 indexes/
 .data/
 data/
+/test-data/
 *.faiss
 *.index
 *.pdf

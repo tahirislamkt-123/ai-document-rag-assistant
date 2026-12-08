@@ -52,6 +52,8 @@ class Settings:
     max_prompt_tokens: int = 1536
     max_question_characters: int = 2000
     max_selected_documents: int = 20
+    dataset_max_upload_bytes: int = 50 * 1024 * 1024
+    dataset_max_rows: int = 250000
     calibration_file: Optional[Path] = None
 
     def __post_init__(self):
@@ -71,6 +73,8 @@ class Settings:
             or self.max_selected_documents < 1
         ):
             raise ValueError("Question and document limits must be positive")
+        if self.dataset_max_upload_bytes < 1 or self.dataset_max_rows < 1:
+            raise ValueError("Dataset upload and row limits must be positive")
 
     @classmethod
     def from_environment(cls):
@@ -99,6 +103,12 @@ class Settings:
             ),
             max_selected_documents=int(
                 os.environ.get("RAG_MAX_SELECTED_DOCUMENTS", 20)
+            ),
+            dataset_max_upload_bytes=int(
+                os.environ.get("RAG_DATASET_MAX_UPLOAD_BYTES", 50 * 1024 * 1024)
+            ),
+            dataset_max_rows=int(
+                os.environ.get("RAG_DATASET_MAX_ROWS", 250000)
             ),
             calibration_file=(
                 Path(calibration_path) if calibration_path else None

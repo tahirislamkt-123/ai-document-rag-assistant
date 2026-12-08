@@ -419,6 +419,100 @@ class DocumentAPIIntegrationTests(unittest.TestCase):
             self.assertEqual(health.status_code, 503)
             self.assertEqual(health.json()["generation_model"], "unavailable")
 
+    def test_dataset_preview_import_analytics_export_and_explanation(self):
+        source = (
+            "date,source,campaign,revenue,spend,status\n"
+            "2024-01-03,Search,Winter,1200,100,converted\n"
+            "2024-01-14,Referral,Partner,900,20,new\n"
+        )
+        with TestClient(self.make_app()) as client:
+            preview = client.post(
+                "/datasets/preview",
+                files={"file": ("agency.csv", source.encode(), "text/csv")},
+            )
+            self.assertEqual(preview.status_code, 200, preview.text)
+            preview_data = preview.json()
+            self.assertEqual(preview_data["row_count"], 2)
+            self.assertIn(
+                "revenue",
+                {
+                    column["suggested_role"]
+                    for column in preview_data["columns"]
+                },
+            )
+
+            imported = client.post(
+                "/datasets",
+                json={
+                    "preview_id": preview_data["preview_id"],
+                    "filename": preview_data["filename"],
+                    "profile": "marketing",
+                    "mappings": {
+                        "date": "date",
+                        "source": "source",
+                        "campaign": "campaign",
+                        "revenue": "revenue",
+                        "spend": "spend",
+                        "status": "status",
+                    },
+                    "duplicate_policy": "reject",
+                    "invalid_policy": "reject",
+                },
+            )
+            self.assertEqual(imported.status_code, 201, imported.text)
+            dataset_id = imported.json()["dataset_id"]
+            analytics = client.get(
+                "/datasets/{}/analytics".format(dataset_id),
+                params={"group_by": "source"},
+            )
+            self.assertEqual(analytics.status_code, 200, analytics.text)
+            self.assertEqual(analytics.json()["totals"]["revenue"], 2100.0)
+            self.assertEqual(analytics.json()["totals"]["records"], 2)
+            self.assertEqual(len(analytics.json()["groups"]), 2)
+
+            calculation = client.post(
+                "/datasets/{}/calculate".format(dataset_id),
+                json={"expression": "revenue / spend"},
+            )
+            self.assertEqual(calculation.status_code, 200, calculation.text)
+            self.assertEqual(calculation.json()["value"], 17.5)
+
+            filtered_calculation = client.post(
+                "/datasets/{}/calculate".format(dataset_id),
+                json={
+                    "expression": "revenue / spend",
+                    "filters": {"source": "Search"},
+                },
+            )
+            self.assertEqual(
+                filtered_calculation.status_code,
+                200,
+                filtered_calculation.text,
+            )
+            self.assertEqual(filtered_calculation.json()["value"], 12.0)
+
+            report = client.get(
+                "/datasets/{}/export.csv".format(dataset_id),
+                params={"group_by": "month"},
+            )
+            self.assertEqual(report.status_code, 200, report.text)
+            self.assertIn("2024-01,2,2100.0,120.0", report.text)
+
+            explanation = client.post(
+                "/datasets/{}/explain".format(dataset_id),
+                json={"question": "Summarize the revenue."},
+            )
+            self.assertEqual(explanation.status_code, 200, explanation.text)
+            self.assertEqual(explanation.json()["intent"], "revenue")
+            self.assertEqual(explanation.json()["measures"]["revenue"], 2100.0)
+
+            active = client.post("/datasets/{}/activate".format(dataset_id))
+            self.assertEqual(active.status_code, 200)
+            self.assertTrue(active.json()["active"])
+            deleted = client.delete("/datasets/{}".format(dataset_id))
+            self.assertEqual(deleted.status_code, 200)
+            self.assertEqual(client.get("/datasets").json(), [])
+
     @staticmethod
     def _raise_unavailable():
         raise OSError("embedding weights unavailable")

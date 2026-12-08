@@ -1,20 +1,29 @@
 import asyncio
+import csv
+import io
 import json
 import logging
 import os
+import re
 import tempfile
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Optional
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from fastapi.responses import FileResponse
+from fastapi.responses import StreamingResponse
 from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile
 
+from backend.api.datasets import DatasetError, DatasetStore
 from backend.api.models import (
     AskRequest,
     AskResponse,
     CitationResponse,
+    DatasetCalculationRequest,
+    DatasetExplainRequest,
+    DatasetImportRequest,
     DocumentResponse,
     HealthResponse,
     RetrievalAssessmentResponse,
@@ -42,6 +51,29 @@ def _model_to_dict(model):
     return model.dict()
 
 
+def _spreadsheet_safe(value):
+    if value is None:
+        return ""
+    text = str(value)
+    if text.startswith(("=", "+", "-", "@", "\t", "\r")):
+        return "'" + text
+    return text
+
+
+def _dataset_filters(serialized):
+    if not serialized:
+        return {}
+    if len(serialized) > 4000:
+        raise DatasetError("invalid_filters", "Filter query is too large.")
+    try:
+        value = json.loads(serialized)
+    except json.JSONDecodeError as error:
+        raise DatasetError("invalid_filters", "Filters must be a JSON object.") from error
+    if not isinstance(value, dict):
+        raise DatasetError("invalid_filters", "Filters must be a JSON object.")
+    return value
+
+
 def get_rag_service(request: Request) -> RAGService:
     service = request.app.state.service
     if service is None:
@@ -55,10 +87,23 @@ def get_rag_service(request: Request) -> RAGService:
     return service
 
 
+def get_dataset_store(request: Request) -> DatasetStore:
+    store = request.app.state.dataset_store
+    if store is None:
+        raise HTTPException(
+            status_code=503,
+            detail={"code": "dataset_store_unavailable"},
+        )
+    return store
+
+
 class UploadLimitMiddleware:
-    def __init__(self, app, max_body_bytes):
+    DATASET_PREVIEW_PATH = "/datasets/preview"
+
+    def __init__(self, app, max_body_bytes, dataset_max_body_bytes):
         self.app = app
         self.max_body_bytes = max_body_bytes
+        self.dataset_max_body_bytes = dataset_max_body_bytes
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
@@ -67,6 +112,11 @@ class UploadLimitMiddleware:
 
         if scope["path"] == UPLOAD_PATH and scope["method"] == "POST":
             body_limit = self.max_body_bytes
+        elif (
+            scope["path"] == self.DATASET_PREVIEW_PATH
+            and scope["method"] == "POST"
+        ):
+            body_limit = self.dataset_max_body_bytes
         elif scope["path"] == "/ask" and scope["method"] == "POST":
             body_limit = 64 * 1024
         else:
@@ -86,7 +136,7 @@ class UploadLimitMiddleware:
                     send,
                     413,
                     "upload_too_large"
-                    if scope["path"] == UPLOAD_PATH
+                    if scope["path"] in (UPLOAD_PATH, self.DATASET_PREVIEW_PATH)
                     else "request_too_large",
                 )
                 return
@@ -110,7 +160,7 @@ class UploadLimitMiddleware:
                     send,
                     413,
                     "upload_too_large"
-                    if scope["path"] == UPLOAD_PATH
+                    if scope["path"] in (UPLOAD_PATH, self.DATASET_PREVIEW_PATH)
                     else "request_too_large",
                 )
                 return
@@ -162,6 +212,11 @@ def create_app(
     @asynccontextmanager
     async def lifespan(application):
         application.state.service = None
+        application.state.dataset_store = DatasetStore(
+            settings.data_dir,
+            max_upload_bytes=settings.dataset_max_upload_bytes,
+            max_rows=settings.dataset_max_rows,
+        )
         application.state.startup_error = None
         application.state.startup_error_code = None
         application.state.embedding_unavailable = False
@@ -211,6 +266,9 @@ def create_app(
         UploadLimitMiddleware,
         max_body_bytes=(
             settings.max_upload_bytes + MULTIPART_OVERHEAD_BYTES
+        ),
+        dataset_max_body_bytes=(
+            settings.dataset_max_upload_bytes + MULTIPART_OVERHEAD_BYTES
         ),
     )
     application.state.settings = settings
@@ -266,6 +324,332 @@ def create_app(
             generation_model="lazy",
             document_count=len(service.document_store.documents),
         )
+
+    @application.post("/datasets/preview")
+    async def preview_dataset(request: Request):
+        try:
+            form = await request.form(
+                max_files=1,
+                max_fields=1,
+                max_part_size=settings.dataset_max_upload_bytes,
+            )
+        except (ValueError, OSError) as error:
+            raise HTTPException(
+                status_code=400,
+                detail={"code": "invalid_multipart_request"},
+            ) from error
+        try:
+            if set(form.keys()) != {"file"}:
+                raise HTTPException(
+                    status_code=422,
+                    detail={"code": "dataset_file_required"},
+                )
+            upload = form.get("file")
+            if not isinstance(upload, UploadFile):
+                raise HTTPException(
+                    status_code=422,
+                    detail={"code": "dataset_file_required"},
+                )
+            content = await upload.read(settings.dataset_max_upload_bytes + 1)
+            result = await run_in_threadpool(
+                request.app.state.dataset_store.stage_upload,
+                upload.filename,
+                content,
+            )
+            return result
+        except DatasetError as error:
+            raise HTTPException(
+                status_code=error.status_code,
+                detail={"code": error.code, "message": str(error)},
+            ) from error
+        finally:
+            upload = form.get("file")
+            if isinstance(upload, UploadFile):
+                await upload.close()
+            await form.close()
+
+    @application.post("/datasets", status_code=201)
+    async def import_dataset(
+        body: DatasetImportRequest,
+        store: DatasetStore = Depends(get_dataset_store),
+    ):
+        try:
+            return await run_in_threadpool(
+                store.import_dataset,
+                body.preview_id,
+                body.filename,
+                body.profile,
+                body.mappings,
+                body.duplicate_policy,
+                body.invalid_policy,
+                body.replace_dataset_id,
+                body.replace_existing,
+            )
+        except DatasetError as error:
+            raise HTTPException(
+                status_code=error.status_code,
+                detail={
+                    "code": error.code,
+                    "message": str(error),
+                    **(error.details or {}),
+                },
+            ) from error
+
+    @application.put("/datasets/{dataset_id}")
+    async def replace_dataset(
+        dataset_id: str,
+        body: DatasetImportRequest,
+        store: DatasetStore = Depends(get_dataset_store),
+    ):
+        try:
+            if body.replace_dataset_id and body.replace_dataset_id != dataset_id:
+                raise DatasetError(
+                    "replacement_id_mismatch",
+                    "The replacement target must match the URL dataset ID.",
+                )
+            return await run_in_threadpool(
+                store.import_dataset,
+                body.preview_id,
+                body.filename,
+                body.profile,
+                body.mappings,
+                body.duplicate_policy,
+                body.invalid_policy,
+                dataset_id,
+                body.replace_existing,
+            )
+        except DatasetError as error:
+            raise HTTPException(
+                status_code=error.status_code,
+                detail={
+                    "code": error.code,
+                    "message": str(error),
+                    **(error.details or {}),
+                },
+            ) from error
+
+    @application.get("/datasets")
+    async def list_datasets(
+        profile: Optional[str] = None,
+        store: DatasetStore = Depends(get_dataset_store),
+    ):
+        if profile is not None and profile not in ("marketing", "clinic"):
+            raise HTTPException(
+                status_code=422,
+                detail={"code": "invalid_profile"},
+            )
+        return await run_in_threadpool(store.list_datasets, profile)
+
+    @application.post("/datasets/{dataset_id}/activate")
+    async def activate_dataset(
+        dataset_id: str,
+        store: DatasetStore = Depends(get_dataset_store),
+    ):
+        try:
+            return await run_in_threadpool(store.activate, dataset_id)
+        except DatasetError as error:
+            raise HTTPException(
+                status_code=error.status_code,
+                detail={"code": error.code, "message": str(error)},
+            ) from error
+
+    @application.delete("/datasets/{dataset_id}")
+    async def delete_dataset(
+        dataset_id: str,
+        store: DatasetStore = Depends(get_dataset_store),
+    ):
+        try:
+            return await run_in_threadpool(store.delete, dataset_id)
+        except DatasetError as error:
+            raise HTTPException(
+                status_code=error.status_code,
+                detail={"code": error.code, "message": str(error)},
+            ) from error
+
+    @application.get("/datasets/{dataset_id}/analytics")
+    async def dataset_analytics(
+        dataset_id: str,
+        start_date: Optional[str] = None,
+        end_date: Optional[str] = None,
+        group_by: str = "month",
+        filters: Optional[str] = None,
+        store: DatasetStore = Depends(get_dataset_store),
+    ):
+        try:
+            category_filters = _dataset_filters(filters)
+            return await run_in_threadpool(
+                store.analytics,
+                dataset_id,
+                start_date,
+                end_date,
+                group_by,
+                category_filters,
+            )
+        except DatasetError as error:
+            raise HTTPException(
+                status_code=error.status_code,
+                detail={"code": error.code, "message": str(error)},
+            ) from error
+
+    @application.post("/datasets/{dataset_id}/calculate")
+    async def calculate_dataset_measure(
+        dataset_id: str,
+        body: DatasetCalculationRequest,
+        store: DatasetStore = Depends(get_dataset_store),
+    ):
+        try:
+            return await run_in_threadpool(
+                store.calculate,
+                dataset_id,
+                body.expression,
+                body.start_date,
+                body.end_date,
+                body.filters,
+            )
+        except DatasetError as error:
+            raise HTTPException(
+                status_code=error.status_code,
+                detail={"code": error.code, "message": str(error)},
+            ) from error
+
+    @application.get("/datasets/{dataset_id}/export.csv")
+    async def export_dataset_analytics(
+        dataset_id: str,
+        start_date: Optional[str] = None,
+        end_date: Optional[str] = None,
+        group_by: str = "month",
+        filters: Optional[str] = None,
+        store: DatasetStore = Depends(get_dataset_store),
+    ):
+        try:
+            category_filters = _dataset_filters(filters)
+            report = await run_in_threadpool(
+                store.export,
+                dataset_id,
+                group_by,
+                start_date,
+                end_date,
+                category_filters,
+            )
+        except DatasetError as error:
+            raise HTTPException(
+                status_code=error.status_code,
+                detail={"code": error.code, "message": str(error)},
+            ) from error
+        output = io.StringIO(newline="")
+        writer = csv.writer(output)
+        fields = (
+            "key",
+            "records",
+            "revenue",
+            "spend",
+            "converted",
+            "conversion_rate",
+            "cost_per_lead",
+            "roas",
+            "revenue_less_spend",
+        )
+        writer.writerow(fields)
+        for item in report["groups"]:
+            writer.writerow(
+                [
+                    _spreadsheet_safe(item.get(field))
+                    for field in fields
+                ]
+            )
+        return StreamingResponse(
+            iter([output.getvalue()]),
+            media_type="text/csv; charset=utf-8",
+            headers={
+                "Content-Disposition": 'attachment; filename="analytics-report.csv"',
+                "Cache-Control": "private, no-store",
+            },
+        )
+
+    @application.post("/datasets/{dataset_id}/explain")
+    async def explain_dataset(
+        dataset_id: str,
+        body: DatasetExplainRequest,
+        request: Request,
+        store: DatasetStore = Depends(get_dataset_store),
+        service: RAGService = Depends(get_rag_service),
+    ):
+        try:
+            result = await run_in_threadpool(
+                store.analytics,
+                dataset_id,
+                body.start_date,
+                body.end_date,
+                "month",
+                body.filters,
+            )
+        except DatasetError as error:
+            raise HTTPException(
+                status_code=error.status_code,
+                detail={"code": error.code, "message": str(error)},
+            ) from error
+        totals = result["totals"]
+        question = body.question.casefold()
+        intent = (
+            "revenue"
+            if any(word in question for word in ("revenue", "sales", "income"))
+            else "marketing_spend"
+            if any(word in question for word in ("spend", "cost", "roi", "roas"))
+            else "lead_conversion"
+            if any(word in question for word in ("lead", "enquiry", "inquiry", "conversion", "consultation", "surgery"))
+            else "overview"
+        )
+        evidence = {
+            "intent": intent,
+            "dataset_id": result["dataset"]["dataset_id"],
+            "profile": result["dataset"]["profile"],
+            "filters": result["filters"],
+            "group_by": result["group_by"],
+            "totals": totals,
+            "definitions": result["metric_definitions"],
+            "caveat": "Only imported aggregate values are evidence. Do not infer causation or recommend clinical decisions.",
+        }
+        try:
+            async with request.app.state.inference_semaphore:
+                explanation = await run_in_threadpool(
+                    service.generator.answer,
+                    (
+                        "Explain only the supplied aggregate evidence. Do not "
+                        "claim causation, forecast outcomes, or provide medical "
+                        "advice. If the evidence is insufficient, say so. "
+                        "Question: " + body.question
+                    ),
+                    json.dumps([{"citation": 1, "text": json.dumps(evidence)}]),
+                )
+        except (ImportError, OSError, RuntimeError, ValueError) as error:
+            logger.exception("Dataset explanation generation failed")
+            request.app.state.generation_unavailable = True
+            raise HTTPException(
+                status_code=503,
+                detail={"code": "generation_model_unavailable"},
+            ) from error
+        return {
+            "dataset_id": dataset_id,
+            "intent": intent,
+            "filters": result["filters"],
+            "measures": totals,
+            "explanation": (
+                explanation if re.search(r"\[1\]", explanation) else None
+            ),
+            "explanation_status": (
+                "citation_backed"
+                if re.search(r"\[1\]", explanation)
+                else "citation_missing"
+            ),
+            "evidence": "Deterministic aggregate result from the selected dataset.",
+            "citation": {
+                "dataset_id": dataset_id,
+                "profile": result["dataset"]["profile"],
+                "filters": result["filters"],
+                "measures": totals,
+            },
+            "causality_claimed": False,
+        }
 
     @application.post(
         UPLOAD_PATH,

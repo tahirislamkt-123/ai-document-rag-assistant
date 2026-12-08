@@ -47,6 +47,24 @@ export async function proxyJson(
 }
 
 export async function proxyUpload(request: Request): Promise<NextResponse> {
+  return proxyMultipartTo(request, "documents/upload", uploadLimit());
+}
+
+export async function proxyDatasetUpload(
+  request: Request,
+): Promise<NextResponse> {
+  return proxyMultipartTo(
+    request,
+    "datasets/preview",
+    datasetUploadLimit(),
+  );
+}
+
+async function proxyMultipartTo(
+  request: Request,
+  path: string,
+  limit: number,
+): Promise<NextResponse> {
   const contentType = request.headers.get("content-type");
   if (!contentType?.toLowerCase().startsWith("multipart/form-data;")) {
     return NextResponse.json(
@@ -57,12 +75,12 @@ export async function proxyUpload(request: Request): Promise<NextResponse> {
 
   const body = await readBoundedBody(
     request,
-    uploadLimit() + 64 * 1024,
+    limit + 64 * 1024,
     "upload_too_large",
   );
   if (body instanceof NextResponse) return body;
 
-  return proxyJson("documents/upload", {
+  return proxyJson(path, {
     method: "POST",
     headers: { "Content-Type": contentType },
     body,
@@ -70,6 +88,45 @@ export async function proxyUpload(request: Request): Promise<NextResponse> {
 }
 
 export async function proxyAsk(request: Request): Promise<NextResponse> {
+  return proxyJsonBody(request, "ask");
+}
+
+export async function proxyDatasetImport(
+  request: Request,
+): Promise<NextResponse> {
+  return proxyJsonBody(request, "datasets", 64 * 1024);
+}
+
+export async function proxyDatasetReplace(
+  request: Request,
+  datasetId: string,
+): Promise<NextResponse> {
+  return proxyJsonBody(
+    request,
+    `datasets/${encodeURIComponent(datasetId)}`,
+    64 * 1024,
+  );
+}
+
+export async function proxyDatasetExplain(
+  request: Request,
+  datasetId: string,
+): Promise<NextResponse> {
+  return proxyJsonBody(request, `datasets/${encodeURIComponent(datasetId)}/explain`, 16 * 1024);
+}
+
+export async function proxyDatasetCalculation(
+  request: Request,
+  datasetId: string,
+): Promise<NextResponse> {
+  return proxyJsonBody(request, `datasets/${encodeURIComponent(datasetId)}/calculate`, 16 * 1024);
+}
+
+async function proxyJsonBody(
+  request: Request,
+  path: string,
+  maximumBytes = 64 * 1024,
+): Promise<NextResponse> {
   const contentType = request.headers.get("content-type");
   if (!contentType?.toLowerCase().startsWith("application/json")) {
     return NextResponse.json(
@@ -80,12 +137,12 @@ export async function proxyAsk(request: Request): Promise<NextResponse> {
 
   const body = await readBoundedBody(
     request,
-    64 * 1024,
+    maximumBytes,
     "request_too_large",
   );
   if (body instanceof NextResponse) return body;
 
-  return proxyJson("ask", {
+  return proxyJson(path, {
     method: "POST",
     headers: { "Content-Type": contentType },
     body,
@@ -154,6 +211,36 @@ function uploadLimit(): number {
   return Number.isSafeInteger(configured) && configured > 0
     ? configured
     : 10 * 1024 * 1024;
+}
+
+function datasetUploadLimit(): number {
+  const configured = Number(process.env.RAG_DATASET_MAX_UPLOAD_BYTES);
+  return Number.isSafeInteger(configured) && configured > 0
+    ? configured
+    : 50 * 1024 * 1024;
+}
+
+export async function proxyDatasetExport(path: string): Promise<Response> {
+  let response: Response;
+  try {
+    response = await fetch(backendUrl(path), { cache: "no-store" });
+  } catch (error) {
+    console.error("FastAPI dataset export proxy failed", error);
+    return NextResponse.json(
+      { detail: { code: "backend_unavailable" } },
+      { status: 503, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+  const headers = new Headers({
+    "Cache-Control": "private, no-store",
+    "Content-Type": response.headers.get("content-type") ?? "text/csv",
+  });
+  const disposition = response.headers.get("content-disposition");
+  if (disposition) headers.set("Content-Disposition", disposition);
+  return new Response(response.body, {
+    status: response.status,
+    headers,
+  });
 }
 
 async function readBoundedBody(

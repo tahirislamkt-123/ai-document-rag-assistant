@@ -1,5 +1,5 @@
-import { DocumentAssistant } from "@/components/document-assistant";
+import { redirect } from "next/navigation";
 
 export default function HomePage() {
-  return <DocumentAssistant />;
+  redirect("/overview");
 }
